@@ -41,13 +41,18 @@ No all-ages sessions appeared in the county feed for these leads. Verify facilit
 - [ ] Gustafson-Phalen Arena
 - [ ] Oscar Johnson Arena
 
+## Northfield, St. Louis Park and Victoria
+
+Reviewed December 13, 2026.
+
+- [x] [Ryt-Way Arena](https://www.northfieldmn.gov/376/Ice-Arena), Northfield — City iCalendar 39. All-ages open skate $5 and rentals $5.
+- [x] [St. Louis Park Rec Center](https://www.stlouisparkmn.gov/Government/Departments-Divisions/Parks-Recreation/Public-Ice-Skating-Hockey) — Indoor HTML schedule only. Adults $5, youth and seniors $4. Honor closures and the published season end.
+- [x] [Victoria Recreation Center](https://www.victoriamn.gov/community/recreation_center/indoor_ice_arena.php) — [FinnlyConnect 54](https://vrc.finnlyconnect.com/schedule/54). Open skate and developmental hockey $10, residents $8. Membership includes open skate only.
+
 ## Other south metro leads
 
 - [ ] Eden Prairie Community Center — Deferred December 13, 2026. The [official page](https://www.edenprairiemn.gov/amenities/community-center/ice-arenas) returned HTTP 403 from the API runtime. Find a public schedule feed for open skate. Developmental hockey requires reservations.
-- [ ] Northfield Ice Arena
-- [ ] St. Louis Park Rec Center
-- [ ] Victoria Recreation Center
-- [ ] New Prague Ice Arena
+- [ ] New Prague Ice Arena — Deferred December 13, 2026. The [arena](https://www.newpraguearena.com/about/community-and-public-programs/166193) describes public skating, but [schedule 889](https://newprague.finnlyconnect.com/schedule/889) showed no confirmed open skate or stick and puck. Verify labels and admission when published. Do not include lessons, leagues or private rentals.
 
 ## Intentionally skipped
 

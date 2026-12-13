@@ -12,6 +12,7 @@ from location_handlers.Edina import Edina
 from location_handlers.Farmington import Farmington
 from location_handlers.InverGroveHeights import InverGroveHeights
 from location_handlers.Lakeville import Lakeville
+from location_handlers.MetroSchedules import Northfield, StLouisPark, Victoria
 from location_handlers.PriorLake import PriorLake
 from location_handlers.PublicSchedules import Chaska, Hastings, Minneapolis, TRIA, Woodbury
 from location_handlers.RamseyCounty import RamseyCounty
@@ -37,7 +38,8 @@ class EventHandler:
         self.inver_grove_heights_handler = InverGroveHeights()
         self.lakeville_handler = Lakeville()
         self.public_schedules = (PriorLake(), Minneapolis(), Woodbury(), Hastings(),
-                                 Chaska(), WestStPaul(), CottageGrove(), TRIA(), RamseyCounty())
+                                 Chaska(), WestStPaul(), CottageGrove(), TRIA(), RamseyCounty(),
+                                 Northfield(), StLouisPark(), Victoria())
         self.richfield_handler = Richfield()
         self.rosemount_handler = Rosemount()
         self.shakopee_handler = Skakopee()
