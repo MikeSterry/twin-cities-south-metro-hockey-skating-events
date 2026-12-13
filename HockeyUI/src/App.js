@@ -1,19 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import EventList from "./EventList";
 import { Footer } from "./Footer";
+import { minnesotaToday, scheduleWeek, selectedDays } from "./scheduleDates";
 import MapView from "./MapView";
 
 const API_URL = process.env.REACT_APP_API_URL || "/api/get_events";
 
-function formatDateLabel(dateStr) {
-  const [year, month, day] = dateStr.split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-  return date.toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
-}
+const shortcuts = [
+  ["", "All 7 days"], ["today", "Today"], ["tomorrow", "Tomorrow"], ["weekend", "Weekend"],
+];
 
 function getInitialTheme() {
   const saved = localStorage.getItem("theme");
@@ -35,6 +30,8 @@ function getInitialFilters() {
 
 function App() {
   const initial = getInitialFilters();
+  const [today, setToday] = useState(() => minnesotaToday());
+  const week = useMemo(() => scheduleWeek(today), [today]);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -67,17 +64,30 @@ function App() {
   }, [filterCity, filterDate, filterType, sortBy]);
 
   useEffect(() => {
-    fetch(API_URL)
-      .then((res) => res.json())
+    const timer = setInterval(() => setToday(minnesotaToday()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setError(null);
+    fetch(API_URL, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error("Could not load schedule");
+        return res.json();
+      })
       .then((data) => {
         setEvents(data);
         setLoading(false);
       })
-      .catch(() => {
+      .catch((err) => {
+        if (err.name === "AbortError") return;
         setError("Failed to load events");
         setLoading(false);
       });
-  }, []);
+    return () => controller.abort();
+  }, [today]);
 
   const cities = useMemo(
     () =>
@@ -85,16 +95,14 @@ function App() {
     [events]
   );
 
-  const dates = useMemo(
-    () =>
-      [...new Set(events.map((e) => e.start_time.split(" ")[0]))].sort(),
-    [events]
-  );
+  const isShortcut = shortcuts.some(([value]) => value === filterDate);
+  const outsideWeek = !isShortcut && !week.some((day) => day.value === filterDate);
 
   const filteredEvents = useMemo(() => {
+    const dates = new Set(selectedDays(week, filterDate).map((day) => day.value));
     const filtered = events.filter((e) => {
       if (filterCity && e.arena.address.city !== filterCity) return false;
-      if (filterDate && !e.start_time.startsWith(filterDate)) return false;
+      if (!dates.has(e.start_time.slice(0, 10))) return false;
       if (filterType && e.event_type !== filterType) return false;
       return true;
     });
@@ -109,7 +117,7 @@ function App() {
       );
     }
     return filtered;
-  }, [events, filterCity, filterDate, filterType, sortBy]);
+  }, [events, week, filterCity, filterDate, filterType, sortBy]);
 
   const hasActiveFilter = filterCity || filterDate || filterType || sortBy !== "time";
 
@@ -160,6 +168,40 @@ function App() {
             </h1>
           </div>
         </div>
+        <section className="schedule-days" aria-label="Schedule dates">
+          <div className="date-shortcuts" role="group" aria-label="Quick dates">
+            {shortcuts.map(([value, label]) => (
+              <button
+                key={label}
+                className="date-choice"
+                aria-pressed={filterDate === value}
+                onClick={() => setFilterDate(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <select
+            id="filter-date"
+            aria-label="Choose a date in the next seven days"
+            className="filter-select"
+            value={filterDate}
+            onChange={(e) => setFilterDate(e.target.value)}
+          >
+            {shortcuts.map(([value, label]) => (
+              <option key={label} value={value}>
+                {value ? label : week[0].label + " – " + week[6].label}
+              </option>
+            ))}
+            {outsideWeek && <option value={filterDate}>Outside this week</option>}
+            <optgroup label="Choose a date">
+              {week.map((day) => (
+                <option key={day.value} value={day.value}>{day.label}</option>
+              ))}
+            </optgroup>
+          </select>
+          <span className="schedule-zone">Central time</span>
+        </section>
         <div className="filter-bar">
           <div className="filter-group">
             <label className="filter-label" htmlFor="filter-city">City</label>
@@ -172,21 +214,6 @@ function App() {
               <option value="">All Cities</option>
               {cities.map((city) => (
                 <option key={city} value={city}>{city}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="filter-group">
-            <label className="filter-label" htmlFor="filter-date">Date</label>
-            <select
-              id="filter-date"
-              className="filter-select"
-              value={filterDate}
-              onChange={(e) => setFilterDate(e.target.value)}
-            >
-              <option value="">All Dates</option>
-              {dates.map((d) => (
-                <option key={d} value={d}>{formatDateLabel(d)}</option>
               ))}
             </select>
           </div>
@@ -221,7 +248,7 @@ function App() {
           </div>
 
           <div className="filter-summary">
-            <span>
+            <span aria-live="polite">
               Showing {filteredEvents.length} of {events.length} events
             </span>
             {hasActiveFilter && (
@@ -248,7 +275,14 @@ function App() {
           </div>
         </div>
 
-        {viewMode === "map" ? (
+        {filteredEvents.length === 0 ? (
+          <div className="state-message" role="status">
+            <p>{outsideWeek ? "That date is outside the next seven days." : "No sessions match these filters."}</p>
+            {hasActiveFilter && (
+              <button className="filter-clear" onClick={clearFilters}>Show all seven days</button>
+            )}
+          </div>
+        ) : viewMode === "map" ? (
           <MapView events={filteredEvents} />
         ) : (
           <EventList events={filteredEvents} />

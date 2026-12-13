@@ -1,3 +1,4 @@
+from zoneinfo import ZoneInfo
 from utils.FetchLog import report_failure
 from datetime import datetime, timedelta
 
@@ -179,7 +180,7 @@ class Farmington:
     @staticmethod
     def get_list_of_days(number_of_days: int) -> list[datetime]:
         list_of_days = []
-        current_date = datetime.now()
+        current_date = datetime.now(ZoneInfo("America/Chicago")).replace(tzinfo=None)
         for i in range(number_of_days):
             list_of_days.append(current_date + timedelta(days=i))
         return list_of_days

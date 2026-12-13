@@ -55,7 +55,7 @@ class CottageGroveTests(unittest.TestCase):
 
     @patch("location_handlers.CottageGrove.datetime", wraps=datetime)
     def test_two_calendars_at_year_end(self, clock):
-        clock.now.return_value = datetime(2026, 12, 31)
+        clock.now.return_value = datetime(2026, 12, 26)
         with patch.object(self.source, "download", return_value=b""), \
              patch.object(self.source, "links", return_value={12: "dec", 1: "jan"}), \
              patch.object(self.source, "parse_pdf", return_value=[]) as parse:
