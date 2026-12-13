@@ -1,40 +1,22 @@
-from utils.FetchLog import report_failure
-from models.Event import Event
+from enums.Event_Type import EventType
+from handlers.FinnlyConnectHandler import FinnlyConnectHandler
 from models.Address import Address
 from models.Arena import Arena
 from models.Cost import Cost
-from handlers.FinnlyConnectHandler import FinnlyConnectHandler
 
-class Skakopee:
 
+class Skakopee(FinnlyConnectHandler):
     def __init__(self):
-        address: Address = Address(
-            street="1225 Fuller St S",
-            city="Shakopee",
-            state="MN",
-            zip_code="55379"
+        address = Address(street="1225 Fuller St S", city="Shakopee",
+                          state="MN", zip_code="55379")
+        super().__init__(
+            arena=Arena("Shakopee Ice Center", address),
+            open_skate_cost=Cost(11.00, "$11 resident, $16 nonresident. Included with membership."),
+            developmental_hockey_cost=Cost(11.00, "$11 resident, $16 nonresident."),
+            url="https://shakopeeice.finnlyconnect.com/schedule/137",
+            event_types={
+                "Open Skate": EventType.OPEN_SKATE,
+                "Open Hockey": EventType.STICK_AND_PUCK,
+                "Youth Open Hockey": EventType.STICK_AND_PUCK,
+            },
         )
-        arena: Arena = Arena(
-            name="Shakopee Ice Center",
-            address=address
-        )
-        open_skate_cost = Cost(cost=6.00)
-        developmental_hockey_cost = Cost(cost=6.00)
-        url = "https://shakopeeice.finnlyconnect.com/schedule/137"
-
-        self.event_handler = FinnlyConnectHandler(arena, open_skate_cost, developmental_hockey_cost, url)
-
-    """
-    Fetches public skate and developmental hockey events from Shakopee Ice Arena.
-    Returns:
-        list[Event]: A list of Event objects representing the fetched events.
-    """
-    def get_events(self) -> list[Event]:
-        events = []
-
-        try:
-            events = self.event_handler.get_events()
-        except Exception as e:
-            report_failure(e)
-
-        return events
