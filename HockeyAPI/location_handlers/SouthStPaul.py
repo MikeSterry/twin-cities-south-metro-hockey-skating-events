@@ -1,3 +1,4 @@
+from zoneinfo import ZoneInfo
 from utils.FetchLog import report_failure
 from models.Address import Address
 from models.Arena import Arena
@@ -39,7 +40,7 @@ class SouthStPaul():
         events = []
 
         try:
-            current_date = datetime.now()
+            current_date = datetime.now(ZoneInfo("America/Chicago")).replace(tzinfo=None)
             events = self.get_events_from_calendar(current_date)
             next_month = current_date + relativedelta(months=1)
             events.extend(self.get_events_from_calendar(next_month))

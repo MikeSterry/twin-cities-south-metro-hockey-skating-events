@@ -1,3 +1,4 @@
+from zoneinfo import ZoneInfo
 from utils.FetchLog import report_failure
 import re
 from models.Address import Address
@@ -40,26 +41,15 @@ class Rosemount:
         events = []
 
         try:
-            current_date = datetime.now()
-            current_year = current_date.year
-            current_month = current_date.strftime("%B")
-
-            # You can tell the day by the first line in the cell.
-            # e.x. "Cell: 14"
-            # Cells will contain the words "Open Skate" for open skate times and the following lines will contain the time range.
-            # e.x. "Sunday Open Skate:
-            # 1:30-3:00pm
-            # Note: There are different types of open skate like Daytime Open Skate, Sunday Open Skate, Vacation Open Skate, etc.
-            # Also note: when the cell crosses into the next month, the day number will contain a slash (e.x. "Cell: 1/1" for Jan 1st) and you'll need to account for year flips
-
-            pdf_data_bytes = fetch_content(self.root_url)
-            pdf_stream = io.BytesIO(pdf_data_bytes)
-            with pdfplumber.open(pdf_stream) as pdf:
+            today = datetime.now(ZoneInfo("America/Chicago")).date()
+            months = {day.replace(day=1) for day in (today, today + timedelta(days=7))}
+            with pdfplumber.open(io.BytesIO(fetch_content(self.root_url))) as pdf:
                 for page in pdf.pages:
                     page_text = page.extract_text()
-                    if self.validate_calendar_page(page_text, current_month, current_year):
-                        tables = page.extract_table()
-                        events = self.extract_events_from_pdf_table(tables=tables)
+                    for month in sorted(months):
+                        if self.validate_calendar_page(page_text, month.strftime("%B"), month.year):
+                            events.extend(self.extract_events_from_pdf_table(page.extract_table(), month))
+                            break
         except Exception as e:
             report_failure(e)
 
@@ -86,9 +76,9 @@ class Rosemount:
     Returns:
         list[Event]: A list of Event objects representing open skate sessions.
     """
-    def extract_events_from_pdf_table(self, tables: list) -> list[Event]:
+    def extract_events_from_pdf_table(self, tables: list, page_month=None) -> list[Event]:
         events = []
-        current_date = datetime.now()
+        current_date = page_month or datetime.now(ZoneInfo("America/Chicago"))
         current_month_number = current_date.month
         for row in tables:
             for cell in row:

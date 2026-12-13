@@ -187,6 +187,51 @@ a:focus-visible {
 }
 
 /* ── Filter bar ── */
+.schedule-days {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.date-shortcuts {
+  display: flex;
+  padding: 0.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.date-choice {
+  flex: 1 0 auto;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.date-choice:hover { color: var(--color-primary-hover); }
+.date-choice[aria-pressed="true"] { background: #0369a1; color: white; }
+.date-choice:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.schedule-zone { color: var(--color-text-secondary); font-size: 0.8rem; }
+
+@media (max-width: 640px) {
+  .date-shortcuts { width: 100%; }
+  .date-choice { padding: 0.45rem 0.2rem; font-size: 0.78rem; }
+  .schedule-days .filter-select { width: auto; flex: 1; min-width: 0; }
+  .filter-summary { flex-wrap: wrap; }
+}
+@media (max-width: 359px) {
+  .date-shortcuts { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;

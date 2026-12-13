@@ -20,6 +20,7 @@ export const arenaCoordinates = {
   "Veterans Memorial Community Center": [44.8357, -93.0607],
   "Ames Arena - Lakeview Bank Rink": [44.6497, -93.2525],
   "Ames Arena - Genz-Ryan Rink": [44.6497, -93.2525],
+  "Allina Health Pavilion Rink at Hasse Arena": [44.6536, -93.2866],
   "Hasse Arena": [44.6536, -93.2866],
   "Dakotah Ice Center": [44.7241, -93.4772],
   "Parade Ice Garden": [44.9700, -93.2949],

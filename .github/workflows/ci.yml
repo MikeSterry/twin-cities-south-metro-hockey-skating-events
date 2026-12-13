@@ -49,6 +49,7 @@ jobs:
           cache: npm
           cache-dependency-path: HockeyUI/package-lock.json
       - run: npm ci
+      - run: npm exec -- react-scripts test --watchAll=false --runInBand
       - run: npm run build
 
   docker:

@@ -50,7 +50,7 @@ class EventHandler:
         events = self.get_location_events()
         print(f"Total retrieval time: {perf_counter() - started:.3f}s", flush=True)
         print(f'Total events fetched: {len(events)}')
-        filtered_events = self.filter_events_next_48_hours(events)
+        filtered_events = self.filter_events_next_seven_days(events)
         non_duplicate_events = self.remove_duplicates(filtered_events)
         print(f'Total events after filtering: {len(non_duplicate_events)}')
         ordered_events = self.sort_events(non_duplicate_events)
@@ -102,24 +102,11 @@ class EventHandler:
             sources.append((key, source))
         return self.cache.load(sources)
 
-    def filter_events_next_48_hours(self, events: list[Event]) -> list[Event]:
+    def filter_events_next_seven_days(self, events: list[Event]) -> list[Event]:
         # Schedule providers use naive Minnesota wall times, even on UTC hosts.
         now = datetime.now(ZoneInfo("America/Chicago")).replace(tzinfo=None)
-        return self.filter_events_by_date_range(events, now, now + timedelta(hours=48))
-
-    """
-    Filter events by date range
-    """
-
-    @staticmethod
-    def filter_events_by_date_range(events: list[Event], start_date, end_date) -> list[Event]:
-        filtered_events = []
-        for event in events:
-            # print(f'Event start time: {event.start_time}, Filter range: {start_date} - {end_date}')
-            if start_date <= event.start_time <= end_date:
-                # print(f'{event.start_time} is greater than {start_date} and less than {end_date}')
-                filtered_events.append(event)
-        return filtered_events
+        end = now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=7)
+        return [event for event in events if now <= event.start_time < end]
 
     """
     Sort events by start time

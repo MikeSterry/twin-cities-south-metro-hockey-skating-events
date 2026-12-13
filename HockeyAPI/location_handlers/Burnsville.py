@@ -1,3 +1,4 @@
+from zoneinfo import ZoneInfo
 from utils.FetchLog import report_failure
 import json
 from calendar import monthrange
@@ -111,22 +112,22 @@ class Burnsville:
     """
     @staticmethod
     def get_epoch_for_today() -> int:
-        start_of_today = datetime.now().replace(
+        start_of_today = datetime.now(ZoneInfo("America/Chicago")).replace(
             hour=0, minute=0, second=0, microsecond=0
         )
         return int(start_of_today.timestamp())
 
     """
-    Get the Unix epoch timestamp for the date one week from today at midnight.
+    Get the Unix epoch timestamp for the date eight days from today (including a cache buffer) at midnight.
     Returns:
-        int: The Unix epoch timestamp for the date one week from today at midnight.
+        int: The Unix epoch timestamp for the date eight days from today (including a cache buffer) at midnight.
     """
     @staticmethod
     def get_epoch_for_next_week() -> int:
-        start_of_today = datetime.now().replace(
+        start_of_today = datetime.now(ZoneInfo("America/Chicago")).replace(
             hour=0, minute=0, second=0, microsecond=0
         )
-        next_week = start_of_today + relativedelta(days=7)
+        next_week = start_of_today + relativedelta(days=8)
         return int(next_week.timestamp())
 
     """

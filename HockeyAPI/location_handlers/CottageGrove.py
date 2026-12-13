@@ -73,7 +73,7 @@ class CottageGrove:
     def get_events(self):
         events = []
         today = datetime.now(ZoneInfo("America/Chicago")).date()
-        months = sorted({day.replace(day=1) for day in (today, today + timedelta(days=2))})
+        months = sorted({day.replace(day=1) for day in (today, today + timedelta(days=7))})
         try:
             links = self.links(self.download(self.url))
             for month in months:

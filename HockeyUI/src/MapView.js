@@ -20,32 +20,32 @@ function formatTime(value) {
 }
 
 function groupEventsByArena(events) {
-  const groups = {};
+  const groups = new Map();
   events.forEach((event) => {
     const name = event.arena.name;
     const coords = arenaCoordinates[name];
     if (!coords) return;
-    if (!groups[name]) {
-      groups[name] = {
-        name,
-        city: event.arena.address.city,
-        coords,
-        events: [],
-      };
+    const key = coords.join(",");
+    if (!groups.has(key)) {
+      groups.set(key, { key, city: event.arena.address.city, coords, names: new Set(), events: [] });
     }
-    groups[name].events.push(event);
+    const group = groups.get(key);
+    group.names.add(name);
+    group.events.push(event);
   });
-  return Object.values(groups);
+  return [...groups.values()];
 }
 
 export default function MapView({ events }) {
   const arenas = groupEventsByArena(events);
+  if (!arenas.length) return <p role="status">No map locations available. Try the list view.</p>;
 
   return (
     <div className="map-container">
       <MapContainer
-        center={[44.78, -93.25]}
-        zoom={11}
+        key={arenas.map((arena) => arena.key).sort().join(";")}
+        bounds={arenas.map((arena) => arena.coords)}
+        boundsOptions={{ padding: [30, 30], maxZoom: 14 }}
         style={{ height: "100%", width: "100%" }}
       >
         <TileLayer
@@ -53,13 +53,14 @@ export default function MapView({ events }) {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {arenas.map((arena) => (
-          <Marker key={arena.name} position={arena.coords}>
-            <Popup>
-              <p className="map-popup-title">{arena.name}</p>
+          <Marker key={arena.key} position={arena.coords}>
+            <Popup maxHeight={260}>
+              <p className="map-popup-title">{[...arena.names].join(" / ")}</p>
               <p className="map-popup-city">{arena.city}</p>
               <ul className="map-popup-events">
                 {arena.events.map((event, i) => (
                   <li key={i} className="map-popup-event">
+                    {arena.names.size > 1 && <div>{event.arena.name}</div>}
                     <span
                       className={`map-popup-badge ${
                         event.event_type === "Open Skate"

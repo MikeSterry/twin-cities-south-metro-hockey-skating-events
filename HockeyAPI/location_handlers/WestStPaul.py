@@ -60,8 +60,8 @@ class WestStPaul(PublicSchedule):
 
         today = today or datetime.now(ZoneInfo("America/Chicago")).date()
         events = []
-        # Include both calendar boundaries of the API's 48-hour window.
-        for offset in range(3):
+        # Allow for a cached week spanning local midnight.
+        for offset in range(8):
             day = today + timedelta(days=offset)
             if day.weekday() in weekdays and (day.month, day.day) not in closures:
                 events.append(Event(
