@@ -7,6 +7,7 @@ from models.Event import Event
 from location_handlers.AppleValley import AppleValley
 from location_handlers.Bloomington import Bloomington
 from location_handlers.Burnsville import Burnsville
+from location_handlers.CottageGrove import CottageGrove
 from location_handlers.Eagan import Eagan
 from location_handlers.Edina import Edina
 from location_handlers.Farmington import Farmington
@@ -35,7 +36,7 @@ class EventHandler:
         self.inver_grove_heights_handler = InverGroveHeights()
         self.lakeville_handler = Lakeville()
         self.public_schedules = (PriorLake(), Minneapolis(), Woodbury(), Hastings(),
-                                 Chaska(), WestStPaul())
+                                 Chaska(), WestStPaul(), CottageGrove())
         self.richfield_handler = Richfield()
         self.rosemount_handler = Rosemount()
         self.shakopee_handler = Skakopee()
