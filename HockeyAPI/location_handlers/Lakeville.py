@@ -121,10 +121,15 @@ class Lakeville:
             return self.genz_ryan_rink
         elif facility_name == "3.Hasse Arena":
             return self.hasse_arena
+        elif facility_name == "4.Allina Health Pavilion Rink at Hasse Arena":
+            return Arena(
+                name="Allina Health Pavilion Rink at Hasse Arena",
+                address=self.hasse_arena.address,
+            )
         else:
             return Arena(
                 name=facility_name,
-                address="",
+                address=Address(street="", city="Lakeville", state="MN", zip_code=""),
                 notes="Unknown rink facility"
             )
 
