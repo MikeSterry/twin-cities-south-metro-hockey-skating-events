@@ -1,6 +1,5 @@
 from time import perf_counter
-from utils.FetchLog import fetch_events
-from concurrent.futures import ThreadPoolExecutor
+from utils.ScheduleCache import ScheduleCache
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from models.Event import Event
@@ -26,7 +25,8 @@ class EventHandler:
     Handles event processing including filtering, sorting, and removing duplicates.
     """
 
-    def __init__(self):
+    def __init__(self, cache=None):
+        self.cache = cache if cache is not None else ScheduleCache()
         self.apple_valley_handler = AppleValley()
         self.bloomington_handler = Bloomington()
         self.burnsville_handler = Burnsville()
@@ -80,26 +80,22 @@ class EventHandler:
             return []
 
     def get_location_events(self) -> list[Event]:
-        events = []
-        events.extend(fetch_events("Apple Valley", self.apple_valley_handler))
-        events.extend(fetch_events("Bloomington", self.bloomington_handler))
-        events.extend(fetch_events("Burnsville", self.burnsville_handler))
-        events.extend(fetch_events("Eagan", self.eagan_handler))
-        events.extend(fetch_events("Edina", self.edina_handler))
-        events.extend(fetch_events("Farmington", self.farmington_handler))
-        events.extend(fetch_events("Inver Grove Heights", self.inver_grove_heights_handler))
-        events.extend(fetch_events("Lakeville", self.lakeville_handler))
-        events.extend(fetch_events("Richfield", self.richfield_handler))
-        events.extend(fetch_events("Rosemount", self.rosemount_handler))
-        events.extend(fetch_events("Shakopee", self.shakopee_handler))
-        events.extend(fetch_events("South St. Paul", self.south_st_paul_handler))
-
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            schedules = [pool.submit(fetch_events, source.address.city, source) for source in self.public_schedules]
-            for schedule in schedules:
-                events.extend(schedule.result())
-
-        return events
+        sources = [
+            ("Apple Valley", self.apple_valley_handler),
+            ("Bloomington", self.bloomington_handler),
+            ("Burnsville", self.burnsville_handler),
+            ("Eagan", self.eagan_handler),
+            ("Edina", self.edina_handler),
+            ("Farmington", self.farmington_handler),
+            ("Inver Grove Heights", self.inver_grove_heights_handler),
+            ("Lakeville", self.lakeville_handler),
+            ("Richfield", self.richfield_handler),
+            ("Rosemount", self.rosemount_handler),
+            ("Shakopee", self.shakopee_handler),
+            ("South St. Paul", self.south_st_paul_handler),
+        ]
+        sources.extend((source.address.city, source) for source in self.public_schedules)
+        return self.cache.load(sources)
 
     def filter_events_next_48_hours(self, events: list[Event]) -> list[Event]:
         # Schedule providers use naive Minnesota wall times, even on UTC hosts.

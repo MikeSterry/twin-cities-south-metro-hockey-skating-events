@@ -56,69 +56,31 @@ def get_query_selector(html_body: str, selector: str) -> ResultSet[Tag] | None:
     elements = soup.select(selector)
     return elements
 
-"""
-Internal function to perform HTTP GET request
-Args:
-    url (str): The URL to fetch.
-Returns:
-    requests.Response | str: The HTTP response object or an error message.
-"""
-def _fetch(url) -> requests.Response | str:
-    try:
-        headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
-        response = requests.get(url, headers=headers, allow_redirects=True)
-        response.raise_for_status()  # Raise an error for bad responses
-        return response
-    except requests.exceptions.RequestException as e:
-        return f"An error occurred: {e}"
+# Bound connect and read waits. Propagate request errors to the provider
+# so logs show the original failure and the cache can retain valid data.
+TIMEOUT = (3, 10)
 
-"""
-Internal function to perform HTTP POST request
-Args:
-    url (str): The URL to post to.
-    body (str): The body of the POST request.
-Returns:
-    requests.Response | str: The HTTP response object or an error message.
-"""
-def _post(url: str, body: str, headers: dict) -> requests.Response | str:
-    try:
-        response = requests.post(url, headers=headers, data=body)
-        response.raise_for_status()  # Raise an error for bad responses
-        return response
-    except requests.exceptions.RequestException as e:
-        return f"An error occurred: {e}"
 
-"""
-Fetch the body of a URL as text
-Args:
-    url (str): The URL to fetch.
-Returns:
-    requests.Response | str: The body of the HTTP response as text or an error message.
-"""
-def fetch_body(url: str) -> requests.Response | str:
+def _fetch(url: str) -> requests.Response:
+    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+    response = requests.get(url, headers=headers, timeout=TIMEOUT)
+    response.raise_for_status()
+    return response
+
+
+def fetch_body(url: str) -> str:
     return _fetch(url).text
 
-"""
-Fetch the content of a URL as bytes or string
-Args:
-    url (str): The URL to fetch.
-Returns:
-    requests.Response | str: The content of the HTTP response as bytes or string, or an error message.
-"""
-def fetch_content(url: str) -> bytes | str:
+
+def fetch_content(url: str) -> bytes:
     return _fetch(url).content
 
-"""
-Post a body to a URL and get the response as text
-Args:
-    url (str): The URL to post to.
-    body (str): The body of the POST request.
-Returns:
-    requests.Response | str: The body of the HTTP response as text or an error message.
-"""
-def post_body(url, body: str) -> requests.Response | str:
+
+def post_body(url: str, body: str) -> str:
     headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
         'Content-Type': 'application/json;charset=utf-8'
     }
-    return _post(url, body, headers).text
+    response = requests.post(url, headers=headers, data=body, timeout=TIMEOUT)
+    response.raise_for_status()
+    return response.text
