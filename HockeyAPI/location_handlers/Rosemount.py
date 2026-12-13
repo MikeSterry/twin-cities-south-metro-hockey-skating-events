@@ -1,3 +1,4 @@
+import re
 from models.Address import Address
 from models.Arena import Arena
 from enums.Event_Type import EventType
@@ -13,7 +14,7 @@ class Rosemount:
     Handler for Rosemount Ice Arena open skate events.
     """
     def __init__(self) -> None:
-        self.root_url = "https://www.rosemountmn.gov/DocumentCenter/View/4845/2025-December-Arena-Events"
+        self.root_url = "https://www.rosemountmn.gov/DocumentCenter/View/4845"
 
         self.standard_cost = Cost(2.00)
         self.vacation_cost = Cost(6.00)
@@ -90,32 +91,35 @@ class Rosemount:
         current_month_number = current_date.month
         for row in tables:
             for cell in row:
-                if "Open Skate" in str(cell):
-                    cell_lines = str(cell).split("\n")
-                    for index, line in enumerate(cell_lines):
-                        if "Open Skate" in line:
-                            event_name = line.strip()
-                            day_of_month_part = cell_lines[0]
-                            time_string = cell_lines[index + 1]
-                            start_time, end_time = self.parse_time_string(
-                                time_string=time_string,
-                                day_string=day_of_month_part,
-                                month=current_month_number,
-                                year=current_date.year
-                            )
-                            if "Vacation" in event_name:
-                                cost = self.vacation_cost
-                            else:
-                                cost = self.standard_cost
-                            event_notes = event_name.replace(':', '').strip()
-                            event = self.create_event(cost, start_time, end_time, event_notes)
-                            events.append(event)
-                            # print(
-                            #     f'Found event: {event_name} on day part: {current_month_number}/{day_of_month_part} at time: {time_string}')
-                            ## Found event: Daytime Open Skate on day part: 12/18 at time: 11:30a-1:00p
-                            ## Found event: Vacation Open Skate on day part: 12/26 at time: 11:30a - 1:00p
-                            ## Found event: Sunday Open Skate: on day part: 12/28 at time: 1:30-3:00pm'
-                            ## Found event: Vacation Open Skate on day part: 12/1/1 at time: 11:30a - 1:00p
+                if not cell or "Open Skate" not in cell:
+                    continue
+                day, *lines = cell.splitlines()
+                labels = []
+                for line in lines:
+                    line = line.strip()
+                    if not labels and "Open Skate" not in line:
+                        continue
+                    if not re.fullmatch(r"\d{1,2}:\d{2}(?:[ap]m?)?\s*[-–]\s*\d{1,2}:\d{2}(?:[ap]m?)?", line, re.I):
+                        labels.append(line.rstrip(":"))
+                        continue
+
+                    notes = " - ".join(labels)
+                    labels.clear()
+                    try:
+                        start, end = self.parse_time_string(
+                            line.lower().replace("–", "-"), day,
+                            current_month_number, current_date.year
+                        )
+                    except (ValueError, IndexError) as exc:
+                        print(f"Skipping malformed Rosemount event: {exc}")
+                        continue
+                    if "free open skate" in notes.lower():
+                        cost = Cost(0.0)
+                    elif "Vacation" in notes:
+                        cost = self.vacation_cost
+                    else:
+                        cost = self.standard_cost
+                    events.append(self.create_event(cost, start, end, notes))
         return events
 
     """
@@ -136,9 +140,10 @@ class Rosemount:
         if "/" in day_string:
             day_parts = day_string.split("/")
             day = int(day_parts[1])
-            month = int(day_parts[0])
-            if month <  month:
+            event_month = int(day_parts[0])
+            if event_month < month:
                 year += 1
+            month = event_month
         else:
             day = int(day_string)
 

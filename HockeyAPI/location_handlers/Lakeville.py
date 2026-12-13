@@ -30,7 +30,7 @@ class Lakeville:
         )
 
         self.genz_ryan_rink = Arena(
-            name="Ames Arena - Lakeview Bank Rink",
+            name="Ames Arena - Genz-Ryan Rink",
             address=ames_arena_address
         )
 
@@ -58,23 +58,25 @@ class Lakeville:
             online_schedule_json = self.get_json_objects_from_site()
 
             for online_schedule in online_schedule_json:
-                # print('Online Schedule: {}'.format(online_schedule))
-                facility_name = online_schedule['FacilityName']
-                event_name = online_schedule['AccountName']
-                start_time = online_schedule['EventStartTime']
-                end_time = online_schedule['EventEndTime']
-                start_datetime_object = datetime.strptime(start_time, "%Y-%m-%dT%H:%M:%S")
-                end_datetime_object = datetime.strptime(end_time, "%Y-%m-%dT%H:%M:%S")
-                event_notes = online_schedule['AccountName'] + " - " + online_schedule['ScheduleNotes']
+                try:
+                    event_name = online_schedule['AccountName']
+                    if event_name == "PUBLIC STICK & PUCK - ALL AGES":
+                        event_type = EventType.STICK_AND_PUCK
+                    elif event_name == "PUBLIC OPEN SKATING":
+                        event_type = EventType.OPEN_SKATE
+                    else:
+                        continue
 
-                if event_name == "PUBLIC STICK & PUCK - ALL AGES":
-                    arena = self.create_arena(facility_name)
-                    event = self.create_event(EventType.STICK_AND_PUCK, arena, self.cost, start_datetime_object, end_datetime_object, event_notes)
-                    events.append(event)
-                elif event_name == "PUBLIC OPEN SKATING":
-                    arena = self.create_arena(facility_name)
-                    event = self.create_event(EventType.OPEN_SKATE, arena, self.cost, start_datetime_object, end_datetime_object, event_notes)
-                    events.append(event)
+                    arena = self.create_arena(online_schedule['FacilityName'])
+                    start = datetime.strptime(online_schedule['EventStartTime'], "%Y-%m-%dT%H:%M:%S")
+                    end = datetime.strptime(online_schedule['EventEndTime'], "%Y-%m-%dT%H:%M:%S")
+                    notes = online_schedule.get('ScheduleNotes') or ''
+                    events.append(self.create_event(
+                        event_type, arena, self.cost, start, end,
+                        f"{event_name} - {notes}" if notes else event_name
+                    ))
+                except (KeyError, TypeError, ValueError) as exc:
+                    print(f"Skipping malformed Lakeville event: {exc}")
         except Exception as e:
             print(f'Error fetching Lakeville events: {e}')
 
@@ -169,7 +171,7 @@ class Lakeville:
         dict: The extracted online schedule JSON.
     """
     def get_online_schedule_json(self, online_schedule_list_string: str) -> dict:
-        return self.convert_string_to_json(online_schedule_list_string.split(' = ')[1].rstrip(';'))
+        return self.convert_string_to_json(online_schedule_list_string.split(' = ', 1)[1].rstrip(';'))
 
     """
     Extracts the event type JSON from the provided string.
@@ -179,7 +181,7 @@ class Lakeville:
         dict: The extracted event type JSON.
     """
     def get_event_type_json(self, event_type_list_string: str) -> dict:
-        return self.convert_string_to_json(event_type_list_string.split(' = ')[1].rstrip(';'))
+        return self.convert_string_to_json(event_type_list_string.split(' = ', 1)[1].rstrip(';'))
 
     """
     Extracts the facility JSON from the provided string.
@@ -189,7 +191,7 @@ class Lakeville:
         dict: The extracted facility JSON.
     """
     def get_facility_json(self, facility_list_string: str) -> dict:
-        return self.convert_string_to_json(facility_list_string.split(' = ')[1].rstrip(';'))
+        return self.convert_string_to_json(facility_list_string.split(' = ', 1)[1].rstrip(';'))
 
     """
     Retrieves the facility name based on the provided facility ID.
