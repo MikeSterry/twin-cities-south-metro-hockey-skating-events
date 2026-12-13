@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 import json
 from calendar import monthrange
 from models.Address import Address
@@ -42,7 +43,6 @@ class Burnsville:
         list[Event]: A list of Event objects for the current and next month.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Burnsville events...')
         events = []
 
         current_date_epoch = self.get_epoch_for_today()
@@ -54,7 +54,7 @@ class Burnsville:
             json_response = json.loads(response)
             events.extend(self.create_events_from_json_response(json_response))
         except Exception as e:
-            print(f'Error fetching Burnsville events: {e}')
+            report_failure(e)
 
         return events
 

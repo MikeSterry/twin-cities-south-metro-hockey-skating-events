@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 from datetime import datetime, timedelta
 
 from enums.Event_Type import EventType
@@ -65,7 +66,6 @@ class Farmington:
         list[Event]: A list of Event objects representing upcoming open skate sessions.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Farmington events...')
         events = []
 
         try:
@@ -74,7 +74,7 @@ class Farmington:
             events.extend(wednesday_events)
             events.extend(sunday_events)
         except Exception as e:
-            print(f"An error occurred while fetching Farmington events: {e}")
+            report_failure(e)
 
         return events
 

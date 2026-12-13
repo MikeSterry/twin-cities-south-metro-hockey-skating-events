@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 import json
 
 from models.Address import Address
@@ -55,7 +56,6 @@ class Richfield():
         list[Event]: A list of Event objects representing public skate and stick and puck events.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Richfield events...')
         events = []
 
         try:
@@ -84,7 +84,7 @@ class Richfield():
                     event = self.create_event(event_type, arena, self.cost, event_start_time, event_end_time, notes)
                     events.append(event)
         except Exception as e:
-            print(f'Error fetching Richfield events: {e}')
+            report_failure(e)
 
         return events
 

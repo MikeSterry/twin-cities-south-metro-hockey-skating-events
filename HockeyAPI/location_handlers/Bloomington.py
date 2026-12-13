@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 from models.Address import Address
 from models.Arena import Arena
 from models.Cost import Cost
@@ -30,12 +31,11 @@ class Bloomington():
         list[Event]: A list of Event objects representing the fetched events.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Bloomington events...')
         events = []
 
         try:
             events = self.event_handler.get_events()
         except Exception as e:
-            print(f'Error fetching Bloomington events: {e}')
+            report_failure(e)
 
         return events

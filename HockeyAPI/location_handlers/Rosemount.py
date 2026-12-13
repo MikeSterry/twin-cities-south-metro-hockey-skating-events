@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 import re
 from models.Address import Address
 from models.Arena import Arena
@@ -60,7 +61,7 @@ class Rosemount:
                         tables = page.extract_table()
                         events = self.extract_events_from_pdf_table(tables=tables)
         except Exception as e:
-            print(f"An error occurred while fetching Rosemount events: {e}")
+            report_failure(e)
 
         return events
 

@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 from multiprocessing.connection import address_type
 
 from models.Arena import Arena
@@ -41,7 +42,6 @@ class AppleValley:
         list[Event]: A list of Event objects representing upcoming open skate sessions.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Apple Valley events...')
 
         events = []
 
@@ -64,7 +64,7 @@ class AppleValley:
                     events.append(event)
                 next_sunday += timedelta(weeks=1)
         except Exception as e:
-            print(f'Error fetching Apple Valley events: {e}')
+            report_failure(e)
 
         return events
 
