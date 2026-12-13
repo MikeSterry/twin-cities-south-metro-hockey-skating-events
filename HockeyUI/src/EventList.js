@@ -1,8 +1,11 @@
 import React from "react";
 import { isIOS, isMacOs } from "react-device-detect";
-import { downloadICS, googleCalendarUrl } from "./calendarUtils";
+import { hasseRinks } from "./arenaCoordinates";
+import { downloadICS, googleCalendarUrl, rinkMapUrl } from "./calendarUtils";
 
-function mapLink(address) {
+function mapLink({ name, address }) {
+  const rink = hasseRinks[name];
+  if (rink) return rinkMapUrl(rink, isIOS || isMacOs);
   if (isIOS || isMacOs) {
     return (
       "https://maps.apple.com/?q=" +
@@ -72,7 +75,7 @@ export default function EventList({ events }) {
               </div>
               <h2>
                 <a
-                  href={mapLink(event.arena.address)}
+                  href={mapLink(event.arena)}
                   target="_blank"
                   rel="noreferrer"
                 >

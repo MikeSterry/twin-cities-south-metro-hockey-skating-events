@@ -1,3 +1,17 @@
+// Approximate building centers at 8525 215th St W. The pavilion is north of the indoor rink.
+export const hasseRinks = {
+  "Allina Health Pavilion Rink at Hasse Arena": {
+    name: "Allina Health Pavilion Rink",
+    note: "Outdoor pavilion north of Hasse Arena, in a separate building.",
+    coords: [44.6391, -93.24072],
+  },
+  "Hasse Arena": {
+    name: "Lakeville Hasse Arena",
+    note: "Indoor rink south of the outdoor pavilion.",
+    coords: [44.63862, -93.24063],
+  },
+};
+
 export const arenaCoordinates = {
   "Ryt-Way Arena": [44.4364, -93.1898],
   "St. Louis Park Rec Center": [44.9374, -93.3403],
@@ -20,8 +34,7 @@ export const arenaCoordinates = {
   "Veterans Memorial Community Center": [44.8357, -93.0607],
   "Ames Arena - Lakeview Bank Rink": [44.6497, -93.2525],
   "Ames Arena - Genz-Ryan Rink": [44.6497, -93.2525],
-  "Allina Health Pavilion Rink at Hasse Arena": [44.6536, -93.2866],
-  "Hasse Arena": [44.6536, -93.2866],
+  ...Object.fromEntries(Object.entries(hasseRinks).map(([name, rink]) => [name, rink.coords])),
   "Dakotah Ice Center": [44.7241, -93.4772],
   "Parade Ice Garden": [44.9700, -93.2949],
   "Fairview Sports Center": [44.8884, -92.9439],

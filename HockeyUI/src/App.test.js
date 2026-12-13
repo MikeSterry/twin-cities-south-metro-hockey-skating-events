@@ -42,7 +42,7 @@ test("the week, URL, city, map and empty state use the same results", async () =
     expect(window.location.search).toContain("date=weekend");
     expect(node.querySelectorAll(".event-card")).toHaveLength(2);
     click('[aria-label="Map view"]');
-    expect(node.querySelectorAll('[data-testid="marker"]')).toHaveLength(1);
+    expect(node.querySelectorAll('[data-testid="marker"]')).toHaveLength(2);
     expect(node.textContent).toContain("Allina Health Pavilion");
     choose("#filter-city", "St. Paul");
     expect(node.textContent).toContain("No sessions match");
@@ -51,7 +51,7 @@ test("the week, URL, city, map and empty state use the same results", async () =
     expect(window.location.search).toContain("date=2026-12-31");
     click(".filter-clear");
     expect(window.location.search).toBe("");
-    expect(node.querySelectorAll('[data-testid="marker"]')).toHaveLength(3);
+    expect(node.querySelectorAll('[data-testid="marker"]')).toHaveLength(4);
   } finally {
     act(() => root.unmount());
     node.remove();
