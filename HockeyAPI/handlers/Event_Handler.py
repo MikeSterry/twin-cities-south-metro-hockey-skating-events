@@ -1,4 +1,6 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from models.Event import Event
 from location_handlers.AppleValley import AppleValley
 from location_handlers.Bloomington import Bloomington
@@ -9,6 +11,7 @@ from location_handlers.Farmington import Farmington
 from location_handlers.InverGroveHeights import InverGroveHeights
 from location_handlers.Lakeville import Lakeville
 from location_handlers.PriorLake import PriorLake
+from location_handlers.PublicSchedules import Hastings, Minneapolis, Woodbury
 from location_handlers.Richfield import Richfield
 from location_handlers.Rosemount import Rosemount
 from location_handlers.Shakopee import Skakopee
@@ -28,7 +31,7 @@ class EventHandler:
         self.farmington_handler = Farmington()
         self.inver_grove_heights_handler = InverGroveHeights()
         self.lakeville_handler = Lakeville()
-        self.prior_lake_handler = PriorLake()
+        self.public_schedules = (PriorLake(), Minneapolis(), Woodbury(), Hastings())
         self.richfield_handler = Richfield()
         self.rosemount_handler = Rosemount()
         self.shakopee_handler = Skakopee()
@@ -37,7 +40,7 @@ class EventHandler:
     def get_events(self) -> list[Event]:
         events = self.get_location_events()
         print(f'Total events fetched: {len(events)}')
-        filtered_events = self.filter_events_next_24_hours(events)
+        filtered_events = self.filter_events_next_48_hours(events)
         non_duplicate_events = self.remove_duplicates(filtered_events)
         print(f'Total events after filtering: {len(non_duplicate_events)}')
         ordered_events = self.sort_events(non_duplicate_events)
@@ -79,22 +82,22 @@ class EventHandler:
         events.extend(self.farmington_handler.get_events())
         events.extend(self.inver_grove_heights_handler.get_events())
         events.extend(self.lakeville_handler.get_events())
-        events.extend(self.prior_lake_handler.get_events())
         events.extend(self.richfield_handler.get_events())
         events.extend(self.rosemount_handler.get_events())
         events.extend(self.shakopee_handler.get_events())
         events.extend(self.south_st_paul_handler.get_events())
 
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            schedules = [pool.submit(source.get_events) for source in self.public_schedules]
+            for schedule in schedules:
+                events.extend(schedule.result())
+
         return events
 
-    """
-    Filter events by date range (optional) - next 24 hours
-    """
-
-    def filter_events_next_24_hours(self, events: list[Event]) -> list[Event]:
-        now = datetime.now()
-        next_24_hours = now + timedelta(hours=48)
-        return self.filter_events_by_date_range(events, now, next_24_hours)
+    def filter_events_next_48_hours(self, events: list[Event]) -> list[Event]:
+        # Schedule providers use naive Minnesota wall times, even on UTC hosts.
+        now = datetime.now(ZoneInfo("America/Chicago")).replace(tzinfo=None)
+        return self.filter_events_by_date_range(events, now, now + timedelta(hours=48))
 
     """
     Filter events by date range
