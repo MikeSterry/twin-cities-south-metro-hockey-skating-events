@@ -2,6 +2,8 @@ export const arenaCoordinates = {
   "Apple Valley Sports Arena": [44.7319, -93.2174],
   "Bloomington Ice Garden": [44.8408, -93.3318],
   "Burnsville Ice Center": [44.7672, -93.2783],
+  "Chaska Community Center": [44.8067, -93.5946],
+  "West St. Paul Ice Arena": [44.9033, -93.0882],
   "Eagan Civic Center": [44.8041, -93.1670],
   "Braemar Arena": [44.8669, -93.3758],
   "Schmitz-Maki Arena": [44.6402, -93.1466],

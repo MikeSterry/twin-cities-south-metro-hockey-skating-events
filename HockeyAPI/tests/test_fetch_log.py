@@ -55,11 +55,11 @@ class FetchLogTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()) as output, self.assertLogs(level="ERROR"):
             self.assertEqual(handler.get_events(), [])
         rows = summaries(output)
-        self.assertEqual(len(rows), 16)
+        self.assertEqual(len(rows), 18)
         statuses = {row["city"]: row["status"] for row in rows}
-        self.assertEqual(len(statuses), 16)
+        self.assertEqual(len(statuses), 18)
         self.assertEqual(statuses["Prior Lake"], "failed")
-        for city in ("Minneapolis", "Woodbury", "Hastings", "Rosemount"):
+        for city in ("Minneapolis", "Woodbury", "Hastings", "Rosemount", "Chaska", "West St. Paul"):
             self.assertEqual(statuses[city], "success")
         self.assertTrue(all(row["duration_ms"] >= 0 for row in rows))
         self.assertIn("Total retrieval time:", output.getvalue())

@@ -1,0 +1,50 @@
+# Arena research checklist
+
+Started December 13, 2026. Look for indoor public skating and youth-friendly stick and puck. Track adult pickup hockey separately. Before checking off a venue, record the official schedule link, eligible sessions, age limits, fees, schedule format and review date. If skipped, record why.
+
+## Implemented expansion arenas
+
+Reviewed December 13, 2026. Prices are per skater. See the venue links for current admission rules.
+
+| Arena | Schedule source | Included sessions and admission |
+| --- | --- | --- |
+| Dakotah Ice Center, Prior Lake | [Upcoming HTML](https://www.dakotahsport.com/explore/ice-center/open-skate-adult-hockey/) | Open skate, guests 4+ $5, members free. Exclude adult hockey. |
+| Parade Ice Garden, Minneapolis | [FinnlyConnect](https://parade.finnlyconnect.com/schedule/145) | All-ages open skate $5, seniors $3, under 5 free. |
+| Fairview Sports Center, Woodbury | [FinnlyConnect](https://sportscenter.finnlyconnect.com/schedule/1039) | Open skate and stick and puck $9. Full equipment for stick and puck. |
+| Hastings Civic Arena | [Active Communities via city](https://www.hastingsmn.gov/parks-recreation-arts/activities/skating-and-hockey/hastings-civic-arena/) | Open skate $6, stick and puck $8. Minors need full gear and adult supervision for stick and puck. |
+| Chaska Community Center | [FinnlyConnect](https://cityofchaska.finnlyconnect.com/schedule/1020) | Open skate $7, under 12 accompanied by someone 16+. Youth developmental hockey under 18 $15. Chaska/Carver rates $5 and $13. Exclude 18+ sessions. |
+| West St. Paul Ice Arena | [Weekly HTML and closures](https://wspmn.gov/752/Ice-Arena) | Public skating $5. No rentals. Exclude open hockey. Separate city from St. Paul. |
+
+## Minneapolis
+
+- [ ] **Northeast Ice Arena** — [Minneapolis Parks](https://www.minneapolisparks.org/activities-events/winter_activities/ice_rinks/) lists group rentals. Check for individual drop-in sessions.
+- [ ] **Augsburg Ice Arena** — [University open ice](https://athletics.augsburg.edu/facilities/ed-saugestad-rink-augsburg-ice-arena-/4) is advertised for campus users. Check for separate public sessions.
+- [ ] **3M Arena at Mariucci** — Check for recurring public sessions beyond special events.
+- [ ] **Ridder Arena** — Verify public access and look for a recurring schedule.
+
+## St. Paul
+
+These are unverified leads. Confirm current arena names, locations and operators. Check whether Ramsey County publishes a shared schedule before building individual integrations.
+
+- [ ] Charles M. Schulz–Highland Arena
+- [ ] Pleasant Arena
+- [ ] Harding Arena
+- [ ] Phalen Arena
+- [ ] TRIA Rink
+- [ ] Oscar Johnson Arena
+- [ ] West Side Arena
+
+## Other south metro leads
+
+- [ ] Cottage Grove Ice Arena — Look for a schedule feed alongside the monthly PDFs.
+- [ ] Eden Prairie Community Center
+- [ ] Northfield Ice Arena
+- [ ] St. Louis Park Rec Center
+- [ ] Victoria Recreation Center
+- [ ] New Prague Ice Arena
+
+## Intentionally skipped
+
+| Arena | Reason | Reviewed |
+| --- | --- | --- |
+| Wings Arena (formerly Hayes Arena), Apple Valley | Mike confirmed it does not offer public skating. Apple Valley Sports Arena across the street is already implemented. | 2026-12-13 |

@@ -19,13 +19,16 @@ logger = logging.getLogger(__name__)
 class PublicSchedule:
     def get_events(self):
         try:
-            response = requests.request(self.method, self.url, json=self.payload, timeout=(3, 6))
+            response = requests.request(
+                self.method, self.url, headers=self.headers, json=self.payload, timeout=(3, 6)
+            )
             response.raise_for_status()
             return self.parse(response.text)
         except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError) as error:
             report_failure(error)
             return []
 
+    headers = None
     method = "GET"
     payload = None
 
@@ -45,6 +48,8 @@ class PublicSchedule:
 
 
 class FinnlyPublicSchedule(PublicSchedule):
+    label_field = "AccountName"
+
     def rows(self, text):
         # Decode only the embedded schedule, without executing provider scripts.
         marker = re.search(r"\b_onlineScheduleList\s*=\s*(?=\[)", text)
@@ -55,7 +60,7 @@ class FinnlyPublicSchedule(PublicSchedule):
     def fields(self, row):
         return (datetime.fromisoformat(row["EventStartTime"]),
                 datetime.fromisoformat(row["EventEndTime"]),
-                row["AccountName"].strip(), row.get("FacilityName") or "")
+                row[self.label_field].strip(), row.get("FacilityName") or "")
 
 
 class Minneapolis(FinnlyPublicSchedule):
@@ -107,3 +112,19 @@ class Hastings(PublicSchedule):
                 datetime.fromisoformat(row["end_time"]),
                 row["reservation_event_type_id"],
                 facilities[0]["facility_name"] if facilities else "")
+
+
+class Chaska(FinnlyPublicSchedule):
+    name = "Chaska Community Center"
+    address = Address("1661 Park Ridge Drive", "Chaska", "MN", "55318")
+    url = "https://cityofchaska.finnlyconnect.com/schedule/1020"
+    label_field = "EventTypeName"
+    sessions = {
+        "Open Skate": (EventType.OPEN_SKATE, 7, "Chaska/Carver residents $5. Under 12 must "
+                       "be accompanied by someone 16 or older."),
+        "Developmental Youth Hockey": (EventType.STICK_AND_PUCK, 15, "Under 18. Helmets required. "
+                                       "Chaska/Carver residents $13."),
+    }
+
+    def rows(self, text):
+        return (row for row in super().rows(text) if not row.get("Closed"))
