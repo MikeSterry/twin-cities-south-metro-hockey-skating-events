@@ -23,17 +23,23 @@ Reviewed December 13, 2026. Prices are per skater. See the venue links for curre
 - [ ] **3M Arena at Mariucci** — Check for recurring public sessions beyond special events.
 - [ ] **Ridder Arena** — Verify public access and look for a recurring schedule.
 
-## St. Paul
+## St. Paul and Ramsey County
 
-These are unverified leads. Confirm current arena names, locations and operators. Check whether Ramsey County publishes a shared schedule before building individual integrations.
+Reviewed December 13, 2026. The county and TRIA use separate cache and log keys. The county feed includes multiple municipalities.
 
-- [ ] Charles M. Schulz–Highland Arena
+- [x] [TRIA Rink](https://www.triarink.com/openskate), St. Paul — [FinnlyConnect 405](https://tria.finnlyconnect.com/schedule/405). Public open skate $7 plus tax. Exclude holidays and closures.
+- [x] [Ramsey County open skating](https://www.ramseycountymn.gov/residents/parks-recreation/ice-arenas-fieldhouse/skating-programs/open-skate) — Free all-ages sessions from the embedded county schedule panels. Exclude Aldrich senior-only events and pickup hockey.
+  - St. Paul — Charles M. Schulz-Highland Arena, Harding Arena and Ken Yackel-West Side Arena.
+  - Maplewood — Aldrich Arena.
+  - Vadnais Heights — TCO Sports Garden.
+
+### Still to investigate
+
+No all-ages sessions appeared in the county feed for these leads. Verify facility status and other sources before adding them.
+
 - [ ] Pleasant Arena
-- [ ] Harding Arena
-- [ ] Phalen Arena
-- [ ] TRIA Rink
+- [ ] Gustafson-Phalen Arena
 - [ ] Oscar Johnson Arena
-- [ ] West Side Arena
 
 ## Other south metro leads
 

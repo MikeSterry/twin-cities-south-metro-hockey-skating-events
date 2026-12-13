@@ -57,12 +57,12 @@ class FetchLogTests(unittest.TestCase):
         attempts = summaries(output)
         self.assertEqual([r["city"] for r in attempts if r["attempt"] == 2], ["Prior Lake"])
         rows = [r for r in attempts if r["attempt"] == 1]
-        self.assertEqual(len(rows), 19)
+        self.assertEqual(len(rows), 21)
         statuses = {row["city"]: row["status"] for row in rows}
-        self.assertEqual(len(statuses), 19)
+        self.assertEqual(len(statuses), 21)
         self.assertEqual(statuses["Prior Lake"], "failed")
         for city in ("Minneapolis", "Woodbury", "Hastings", "Rosemount", "Chaska", "West St. Paul",
-                     "Cottage Grove"):
+                     "Cottage Grove", "St. Paul", "Ramsey County"):
             self.assertEqual(statuses[city], "success")
         self.assertTrue(all(row["duration_ms"] >= 0 for row in rows))
         self.assertIn("Total retrieval time:", output.getvalue())

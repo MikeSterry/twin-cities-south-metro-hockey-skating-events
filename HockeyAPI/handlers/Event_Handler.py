@@ -13,7 +13,8 @@ from location_handlers.Farmington import Farmington
 from location_handlers.InverGroveHeights import InverGroveHeights
 from location_handlers.Lakeville import Lakeville
 from location_handlers.PriorLake import PriorLake
-from location_handlers.PublicSchedules import Chaska, Hastings, Minneapolis, Woodbury
+from location_handlers.PublicSchedules import Chaska, Hastings, Minneapolis, TRIA, Woodbury
+from location_handlers.RamseyCounty import RamseyCounty
 from location_handlers.Richfield import Richfield
 from location_handlers.Rosemount import Rosemount
 from location_handlers.Shakopee import Skakopee
@@ -36,7 +37,7 @@ class EventHandler:
         self.inver_grove_heights_handler = InverGroveHeights()
         self.lakeville_handler = Lakeville()
         self.public_schedules = (PriorLake(), Minneapolis(), Woodbury(), Hastings(),
-                                 Chaska(), WestStPaul(), CottageGrove())
+                                 Chaska(), WestStPaul(), CottageGrove(), TRIA(), RamseyCounty())
         self.richfield_handler = Richfield()
         self.rosemount_handler = Rosemount()
         self.shakopee_handler = Skakopee()
@@ -94,7 +95,9 @@ class EventHandler:
             ("Shakopee", self.shakopee_handler),
             ("South St. Paul", self.south_st_paul_handler),
         ]
-        sources.extend((source.address.city, source) for source in self.public_schedules)
+        for source in self.public_schedules:
+            key = getattr(source, "source_key", None) or source.address.city
+            sources.append((key, source))
         return self.cache.load(sources)
 
     def filter_events_next_48_hours(self, events: list[Event]) -> list[Event]:

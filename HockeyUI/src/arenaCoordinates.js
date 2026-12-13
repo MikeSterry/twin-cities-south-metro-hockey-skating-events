@@ -1,4 +1,10 @@
 export const arenaCoordinates = {
+  "Aldrich Arena": [44.9970, -93.0231],
+  "Charles M. Schulz-Highland Arena": [44.9171, -93.1646],
+  "Harding Arena": [44.9597, -93.0384],
+  "Ken Yackel-West Side Arena": [44.9330, -93.0817],
+  "TCO Sports Garden": [45.0491, -93.0387],
+  "TRIA Rink": [44.9467, -93.0953],
   "Apple Valley Sports Arena": [44.7319, -93.2174],
   "Bloomington Ice Garden": [44.8408, -93.3318],
   "Burnsville Ice Center": [44.7672, -93.2783],

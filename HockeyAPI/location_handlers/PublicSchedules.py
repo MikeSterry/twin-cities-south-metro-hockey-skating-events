@@ -128,3 +128,17 @@ class Chaska(FinnlyPublicSchedule):
 
     def rows(self, text):
         return (row for row in super().rows(text) if not row.get("Closed"))
+
+
+class TRIA(FinnlyPublicSchedule):
+    name = "TRIA Rink"
+    address = Address("400 Wabasha St N", "St. Paul", "MN", "55102")
+    url = "https://tria.finnlyconnect.com/schedule/405"
+    label_field = "EventTypeName"
+    sessions = {
+        "Open Skate": (EventType.OPEN_SKATE, 7, "Plus tax. Fifth floor of Treasure Island Center. "
+                       "No sticks or pucks."),
+    }
+
+    def rows(self, text):
+        return (row for row in super().rows(text) if not row.get("Closed"))
