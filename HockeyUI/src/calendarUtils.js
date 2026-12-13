@@ -1,3 +1,5 @@
+import { hasseRinks } from "./arenaCoordinates";
+
 function formatICSDate(dateStr) {
   const d = new Date(dateStr.replace(" ", "T"));
   const pad = (n) => String(n).padStart(2, "0");
@@ -17,11 +19,20 @@ function calendarAddress({ name, address = {} }) {
     .join(", ");
 }
 
+export function rinkMapUrl(rink, apple) {
+  const point = rink.coords.join(",");
+  return apple
+    ? "https://maps.apple.com/?ll=" + point + "&q=" + encodeURIComponent(rink.name)
+    : "https://www.google.com/maps/search/?api=1&query=" + point;
+}
+
 export function buildICS(event) {
   const start = formatICSDate(event.start_time);
   const end = formatICSDate(event.end_time);
   const location = calendarAddress(event.arena);
+  const rink = hasseRinks[event.arena.name];
   const description = [
+    rink?.note,
     event.notes,
     event.cost?.cost != null ? `Cost: $${event.cost.cost}` : null,
   ]
@@ -38,6 +49,12 @@ export function buildICS(event) {
     `SUMMARY:${escapeText(event.event_type)} - ${escapeText(event.arena.name)}`,
     `LOCATION:${escapeText(location)}`,
   ];
+  if (rink) {
+    lines.push("GEO:" + rink.coords.join(";"));
+    // A leading space continues the same iCalendar property on the next line.
+    lines.push("X-APPLE-STRUCTURED-LOCATION;VALUE=URI;");
+    lines.push(' X-TITLE="' + rink.name + '":geo:' + rink.coords.join(","));
+  }
   if (description) lines.push(`DESCRIPTION:${escapeText(description)}`);
   lines.push("END:VEVENT", "END:VCALENDAR");
 
@@ -59,9 +76,13 @@ export function downloadICS(event) {
 export function googleCalendarUrl(event) {
   const start = formatICSDate(event.start_time);
   const end = formatICSDate(event.end_time);
-  const addr = event.arena.address;
-  const location = `${event.arena.name}, ${addr.street}, ${addr.city}, ${addr.state} ${addr.zip_code}`;
+  const rink = hasseRinks[event.arena.name];
+  const location = event.arena.address?.street
+    ? [rink?.name || event.arena.name, calendarAddress(event.arena)].join(", ")
+    : calendarAddress(event.arena);
   const details = [
+    rink?.note,
+    rink && rinkMapUrl(rink, false),
     event.notes,
     event.cost?.cost != null ? `Cost: $${event.cost.cost}` : null,
   ]
