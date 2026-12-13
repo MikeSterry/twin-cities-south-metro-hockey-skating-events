@@ -54,7 +54,9 @@ class FetchLogTests(unittest.TestCase):
         handler.public_schedules[0].get_events.side_effect = RuntimeError()
         with redirect_stdout(io.StringIO()) as output, self.assertLogs(level="ERROR"):
             self.assertEqual(handler.get_events(), [])
-        rows = summaries(output)
+        attempts = summaries(output)
+        self.assertEqual([r["city"] for r in attempts if r["attempt"] == 2], ["Prior Lake"])
+        rows = [r for r in attempts if r["attempt"] == 1]
         self.assertEqual(len(rows), 19)
         statuses = {row["city"]: row["status"] for row in rows}
         self.assertEqual(len(statuses), 19)

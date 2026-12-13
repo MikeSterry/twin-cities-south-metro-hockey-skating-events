@@ -1,4 +1,4 @@
-"""One timed result per schedule source, including errors handled inside parsers."""
+"""One timed result per schedule attempt, including errors handled inside parsers."""
 import json
 import logging
 import sys
@@ -22,6 +22,10 @@ def report_failure(error):
 
 
 def fetch_events(city, source):
+    return fetch_result(city, source)[0]
+
+
+def fetch_result(city, source, attempt=1):
     token = _failure.set(None)
     started = perf_counter()
     try:
@@ -38,6 +42,7 @@ def fetch_events(city, source):
             status = "partial" if events else "failed"
         result = {
             "event": "arena_fetch",
+            "attempt": attempt,
             "city": city,
             "status": status,
             "count": len(events),
@@ -46,6 +51,6 @@ def fetch_events(city, source):
         if failure:
             result["error"] = failure
         _write_line(json.dumps(result))
-        return events
+        return events, status
     finally:
         _failure.reset(token)
