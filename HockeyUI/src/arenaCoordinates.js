@@ -1,4 +1,7 @@
 export const arenaCoordinates = {
+  "Ryt-Way Arena": [44.4364, -93.1898],
+  "St. Louis Park Rec Center": [44.9374, -93.3403],
+  "Victoria Recreation Center": [44.8633, -93.6466],
   "Aldrich Arena": [44.9970, -93.0231],
   "Charles M. Schulz-Highland Arena": [44.9171, -93.1646],
   "Harding Arena": [44.9597, -93.0384],
