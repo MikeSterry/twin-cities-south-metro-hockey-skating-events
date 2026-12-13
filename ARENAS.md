@@ -13,6 +13,7 @@ Reviewed December 13, 2026. Prices are per skater. See the venue links for curre
 | Fairview Sports Center, Woodbury | [FinnlyConnect](https://sportscenter.finnlyconnect.com/schedule/1039) | Open skate and stick and puck $9. Full equipment for stick and puck. |
 | Hastings Civic Arena | [Active Communities via city](https://www.hastingsmn.gov/parks-recreation-arts/activities/skating-and-hockey/hastings-civic-arena/) | Open skate $6, stick and puck $8. Minors need full gear and adult supervision for stick and puck. |
 | Chaska Community Center | [FinnlyConnect](https://cityofchaska.finnlyconnect.com/schedule/1020) | Open skate $7, under 12 accompanied by someone 16+. Youth developmental hockey under 18 $15. Chaska/Carver rates $5 and $13. Exclude 18+ sessions. |
+| Cottage Grove Ice Arena | [Monthly PDFs](https://www.cottagegrovemn.gov/371/Public-Skate-Sessions) | Open and cosmic skate, stick and puck $7. Preserve age groups. Bring pucks and helmets for hockey. |
 | West St. Paul Ice Arena | [Weekly HTML and closures](https://wspmn.gov/752/Ice-Arena) | Public skating $5. No rentals. Exclude open hockey. Separate city from St. Paul. |
 
 ## Minneapolis
@@ -36,8 +37,7 @@ These are unverified leads. Confirm current arena names, locations and operators
 
 ## Other south metro leads
 
-- [ ] Cottage Grove Ice Arena — Look for a schedule feed alongside the monthly PDFs.
-- [ ] Eden Prairie Community Center
+- [ ] Eden Prairie Community Center — Deferred December 13, 2026. The [official page](https://www.edenprairiemn.gov/amenities/community-center/ice-arenas) returned HTTP 403 from the API runtime. Find a public schedule feed for open skate. Developmental hockey requires reservations.
 - [ ] Northfield Ice Arena
 - [ ] St. Louis Park Rec Center
 - [ ] Victoria Recreation Center
