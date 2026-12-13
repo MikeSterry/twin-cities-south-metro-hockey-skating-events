@@ -11,6 +11,7 @@ from models.Address import Address
 from models.Arena import Arena
 from models.Cost import Cost
 from models.Event import Event
+from utils.FetchLog import report_failure
 
 logger = logging.getLogger(__name__)
 
@@ -21,8 +22,8 @@ class PublicSchedule:
             response = requests.request(self.method, self.url, json=self.payload, timeout=(3, 6))
             response.raise_for_status()
             return self.parse(response.text)
-        except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError):
-            logger.exception("Unable to read %s schedule", self.name)
+        except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError) as error:
+            report_failure(error)
             return []
 
     method = "GET"

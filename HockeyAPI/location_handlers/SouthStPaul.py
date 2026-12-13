@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 from models.Address import Address
 from models.Arena import Arena
 from enums.Event_Type import EventType
@@ -35,7 +36,6 @@ class SouthStPaul():
         list[Event]: A list of Event objects representing open skate sessions.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching South St Paul events...')
         events = []
 
         try:
@@ -44,7 +44,7 @@ class SouthStPaul():
             next_month = current_date + relativedelta(months=1)
             events.extend(self.get_events_from_calendar(next_month))
         except Exception as e:
-            print(f"An error occurred while fetching South St Paul events: {e}")
+            report_failure(e)
 
         return events
 
@@ -77,7 +77,7 @@ class SouthStPaul():
                     event = self.create_event(event_type=EventType.STICK_AND_PUCK, start_time=event_start_time, end_time=event_end_time)
                     events.append(event)
         except Exception as e:
-            print(f"An error occurred while parsing South St Paul calendar events: {e}")
+            report_failure(e)
 
         return events
 

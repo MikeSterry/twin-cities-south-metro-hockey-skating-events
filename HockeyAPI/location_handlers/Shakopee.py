@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 from models.Event import Event
 from models.Address import Address
 from models.Arena import Arena
@@ -29,12 +30,11 @@ class Skakopee:
         list[Event]: A list of Event objects representing the fetched events.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Shakopee events...')
         events = []
 
         try:
             events = self.event_handler.get_events()
         except Exception as e:
-            print(f'Error fetching Shakopee events: {e}')
+            report_failure(e)
 
         return events

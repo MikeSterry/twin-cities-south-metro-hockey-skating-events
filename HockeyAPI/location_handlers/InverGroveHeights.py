@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 import json
 
 from models.Address import Address
@@ -53,7 +54,6 @@ class InverGroveHeights():
         list[Event]: A list of Event objects representing the fetched events.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Inver Grove Heights events...')
         events = []
 
         try:
@@ -92,7 +92,7 @@ class InverGroveHeights():
                     event = self.create_event(event_type, arena, self.developmental_ice_cost, event_start_time, event_end_time, notes)
                     events.append(event)
         except Exception as e:
-            print(f'Error fetching Inver Grove Heights events: {e}')
+            report_failure(e)
 
         return events
 

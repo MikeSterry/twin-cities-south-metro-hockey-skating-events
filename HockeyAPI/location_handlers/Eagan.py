@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 from models.Address import Address
 from models.Arena import Arena
 from enums.Event_Type import EventType
@@ -39,7 +40,7 @@ class Eagan():
             calendar = Calendar(website_body)
             events = self.parse_ics_to_events(calendar)
         except Exception as e:
-            print(f"Error fetching or parsing Eagan events: {e}")
+            report_failure(e)
 
         return events
 
@@ -52,7 +53,6 @@ class Eagan():
     """
     def parse_ics_to_events(self, calendar:Calendar) -> list[Event]:
         events = []
-        print('Fetching Eagan Events...')
         for event in calendar.events:
             try:
                 description = (event.description or "").rstrip()

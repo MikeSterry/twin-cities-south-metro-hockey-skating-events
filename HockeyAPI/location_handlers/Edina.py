@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 from models.Address import Address
 from models.Arena import Arena
 from models.Cost import Cost
@@ -36,14 +37,13 @@ class Edina():
         list[Event]: A list of Event objects representing the fetched events.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Edina events...')
         fixed_events = []
 
         try:
             events = self.event_handler.get_events()
             fixed_events = self.strip_arena_notes(events)
         except Exception as e:
-            print(f'Error fetching Edina events: {e}')
+            report_failure(e)
 
         return fixed_events
 

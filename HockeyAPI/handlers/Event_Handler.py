@@ -1,3 +1,5 @@
+from time import perf_counter
+from utils.FetchLog import fetch_events
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -38,7 +40,9 @@ class EventHandler:
         self.south_st_paul_handler = SouthStPaul()
 
     def get_events(self) -> list[Event]:
+        started = perf_counter()
         events = self.get_location_events()
+        print(f"Total retrieval time: {perf_counter() - started:.3f}s", flush=True)
         print(f'Total events fetched: {len(events)}')
         filtered_events = self.filter_events_next_48_hours(events)
         non_duplicate_events = self.remove_duplicates(filtered_events)
@@ -74,21 +78,21 @@ class EventHandler:
 
     def get_location_events(self) -> list[Event]:
         events = []
-        events.extend(self.apple_valley_handler.get_events())
-        events.extend(self.bloomington_handler.get_events())
-        events.extend(self.burnsville_handler.get_events())
-        events.extend(self.eagan_handler.get_events())
-        events.extend(self.edina_handler.get_events())
-        events.extend(self.farmington_handler.get_events())
-        events.extend(self.inver_grove_heights_handler.get_events())
-        events.extend(self.lakeville_handler.get_events())
-        events.extend(self.richfield_handler.get_events())
-        events.extend(self.rosemount_handler.get_events())
-        events.extend(self.shakopee_handler.get_events())
-        events.extend(self.south_st_paul_handler.get_events())
+        events.extend(fetch_events("Apple Valley", self.apple_valley_handler))
+        events.extend(fetch_events("Bloomington", self.bloomington_handler))
+        events.extend(fetch_events("Burnsville", self.burnsville_handler))
+        events.extend(fetch_events("Eagan", self.eagan_handler))
+        events.extend(fetch_events("Edina", self.edina_handler))
+        events.extend(fetch_events("Farmington", self.farmington_handler))
+        events.extend(fetch_events("Inver Grove Heights", self.inver_grove_heights_handler))
+        events.extend(fetch_events("Lakeville", self.lakeville_handler))
+        events.extend(fetch_events("Richfield", self.richfield_handler))
+        events.extend(fetch_events("Rosemount", self.rosemount_handler))
+        events.extend(fetch_events("Shakopee", self.shakopee_handler))
+        events.extend(fetch_events("South St. Paul", self.south_st_paul_handler))
 
         with ThreadPoolExecutor(max_workers=4) as pool:
-            schedules = [pool.submit(source.get_events) for source in self.public_schedules]
+            schedules = [pool.submit(fetch_events, source.address.city, source) for source in self.public_schedules]
             for schedule in schedules:
                 events.extend(schedule.result())
 

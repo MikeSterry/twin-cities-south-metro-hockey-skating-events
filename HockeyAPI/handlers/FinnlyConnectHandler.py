@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 from datetime import datetime
 from models.Arena import Arena
 from enums.Event_Type import EventType
@@ -58,7 +59,7 @@ class FinnlyConnectHandler:
                                                   start_datetime_object, end_datetime_object, event_notes)
                         events.append(event)
         except Exception as e:
-            print(f'Error fetching events: {e}')
+            report_failure(e)
 
         return events
 

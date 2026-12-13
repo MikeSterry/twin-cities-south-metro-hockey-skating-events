@@ -1,3 +1,4 @@
+from utils.FetchLog import report_failure
 import json
 
 from models.Address import Address
@@ -51,7 +52,6 @@ class Lakeville:
         list[Event]: A list of Event objects representing the fetched events.
     """
     def get_events(self) -> list[Event]:
-        print('Fetching Lakeville events...')
         events = []
 
         try:
@@ -78,7 +78,7 @@ class Lakeville:
                 except (KeyError, TypeError, ValueError) as exc:
                     print(f"Skipping malformed Lakeville event: {exc}")
         except Exception as e:
-            print(f'Error fetching Lakeville events: {e}')
+            report_failure(e)
 
         return events
 
