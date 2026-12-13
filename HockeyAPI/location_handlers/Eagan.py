@@ -54,30 +54,21 @@ class Eagan():
         events = []
         print('Fetching Eagan Events...')
         for event in calendar.events:
-            event_name = event.name.rstrip()
-            event_description = event.description.rstrip()
-            event_start = self.convert_to_datetime(event.begin.datetime)
-            event_end = self.convert_to_datetime(event.end.datetime)
-            if "Open Skate - All Ages" in event_description:
+            try:
+                description = (event.description or "").rstrip()
+                if "Open Skate - All Ages" not in description:
+                    continue
 
-                cost = self.parse_cost_from_string(event_description)
-                cost = Cost(cost=cost)
-
-                event_notes = ""
-                if event_description != "":
-                    event_notes = event_description.replace('\n', ' - ')
-                else:
-                    event_notes = event_name
-
-                event = self.create_event(
+                events.append(self.create_event(
                     event_type=EventType.OPEN_SKATE,
                     arena=self.arena,
-                    cost=cost,
-                    start_time=event_start,
-                    end_time=event_end,
-                    notes=event_notes
-                )
-                events.append(event)
+                    cost=Cost(cost=self.parse_cost_from_string(description)),
+                    start_time=self.convert_to_datetime(event.begin.datetime),
+                    end_time=self.convert_to_datetime(event.end.datetime),
+                    notes=description.replace("\n", " - ")
+                ))
+            except (AttributeError, TypeError, ValueError) as exc:
+                print(f"Skipping malformed Eagan event: {exc}")
 
         return events
 
@@ -134,7 +125,7 @@ class Eagan():
     def parse_cost_from_description(description:str) -> str:
         value = ""
         for line in description.splitlines():
-            if "Admission" in line:
+            if "Admission" in line and ":" in line:
                 value = line.split(":")[1].strip().split("&")[0].strip().split("/")[0].strip().replace("$", "")
                 return value
         return value
