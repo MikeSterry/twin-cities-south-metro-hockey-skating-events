@@ -58,4 +58,4 @@ Reviewed December 13, 2026.
 
 | Arena | Reason | Reviewed |
 | --- | --- | --- |
-| Wings Arena (formerly Hayes Arena), Apple Valley | Mike confirmed it does not offer public skating. Apple Valley Sports Arena across the street is already implemented. | 2026-12-13 |
+| Wings Arena (formerly Hayes Arena), Apple Valley | Confirmed it does not offer public skating. Apple Valley Sports Arena across the street is already implemented. | 2026-12-13 |
