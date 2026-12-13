@@ -4,17 +4,29 @@ function formatICSDate(dateStr) {
   return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 }
 
-export function downloadICS(event) {
+function escapeText(text) {
+  return text.replace(/[\\,;]/g, "\\$&").replace(/\r\n?|\n/g, "\\n");
+}
+
+function calendarAddress({ name, address = {} }) {
+  const { street, city, state, zip_code } = address || {};
+  const region = [state, zip_code].filter(Boolean).join(" ");
+  return [street || name, city, region]
+    .filter(Boolean)
+    .map(part => part.trim().replace(/,+$/, ""))
+    .join(", ");
+}
+
+export function buildICS(event) {
   const start = formatICSDate(event.start_time);
   const end = formatICSDate(event.end_time);
-  const addr = event.arena.address;
-  const location = `${event.arena.name}, ${addr.street}, ${addr.city}, ${addr.state} ${addr.zip_code}`;
+  const location = calendarAddress(event.arena);
   const description = [
     event.notes,
     event.cost?.cost != null ? `Cost: $${event.cost.cost}` : null,
   ]
     .filter(Boolean)
-    .join("\\n");
+    .join("\n");
 
   const lines = [
     "BEGIN:VCALENDAR",
@@ -23,13 +35,17 @@ export function downloadICS(event) {
     "BEGIN:VEVENT",
     `DTSTART:${start}`,
     `DTEND:${end}`,
-    `SUMMARY:${event.event_type} - ${event.arena.name}`,
-    `LOCATION:${location}`,
+    `SUMMARY:${escapeText(event.event_type)} - ${escapeText(event.arena.name)}`,
+    `LOCATION:${escapeText(location)}`,
   ];
-  if (description) lines.push(`DESCRIPTION:${description}`);
+  if (description) lines.push(`DESCRIPTION:${escapeText(description)}`);
   lines.push("END:VEVENT", "END:VCALENDAR");
 
-  const blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
+  return lines.join("\r\n") + "\r\n";
+}
+
+export function downloadICS(event) {
+  const blob = new Blob([buildICS(event)], { type: "text/calendar" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
