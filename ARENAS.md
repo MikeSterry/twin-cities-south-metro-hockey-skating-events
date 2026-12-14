@@ -16,10 +16,41 @@ Reviewed December 13, 2026. Prices are per skater. See the venue links for curre
 | Cottage Grove Ice Arena | [Monthly PDFs](https://www.cottagegrovemn.gov/371/Public-Skate-Sessions) | Open and cosmic skate, stick and puck $7. Preserve age groups. Bring pucks and helmets for hockey. |
 | West St. Paul Ice Arena | [Weekly HTML and closures](https://wspmn.gov/752/Ice-Arena) | Public skating $5. No rentals. Exclude open hockey. Separate city from St. Paul. |
 
-## Minneapolis
+## Phase 5 expansion candidates
+
+Updated December 14, 2026. Two venues implemented. Four still need accessible official schedules. HTTP responses below are from the API runtime on the review date.
+
+| City | Arena | Schedule and follow-up |
+| --- | --- | --- |
+| Maple Grove | [Maple Grove Community Center](https://www.maplegrovemn.gov/274/Ice-arena) | Implemented with separate public Google calendars. Open skate $4.50, Friday–Sunday and non-school days $6.50. Weekday school exceptions appear in notes. Youth stick and puck $8.50, ages 17 and under with full equipment. |
+| Brooklyn Park | [Community Activity Center](https://www.brooklynpark.org/our-facilities/ice-arenas/open-skate/) | [FinnlyConnect 591](https://bpcac.finnlyconnect.com/schedule/591). Implemented. Open skate $4, ages 18 and under or 55+ $3. Ages 4 and under free with paying adult. Family $11. Exclude closures and adult hockey. |
+| Plymouth | [Plymouth Ice Center](https://www.plymouthmn.gov/departments/parks-recreation-/ice-center) | Year-round public skating. City schedule returned HTTP 403. Find the direct public calendar URL. |
+| Minnetonka | [Minnetonka Ice Arena](https://www.minnetonkamn.gov/our-city/recreation-facilities/minnetonka-ice-arena) | City page returned HTTP 403. Verify a current monthly public skating PDF and admission. |
+| New Hope | [New Hope Ice Arena](https://www.newhopemn.gov/cms/One.aspx?pageId=11153397&portalId=9826709) | The [2026–27 schedule](https://www.newhopemn.gov/UserFiles/Servers/Server_9826625/File/Play/Parks%20%26%20Recreation/Ice%20Arena/Open%20Skating%20fall%202026_3.pdf) returned HTTP 403. Open skating $6. Verify individual dates before adding. |
+| Roseville | [Roseville Ice Arena](https://www.skatetheoval.com/public-open-skating) | The [schedule index](https://www.cityofroseville.com/536/Public-Skating-Schedules) and December indoor PDF returned HTTP 404. Public skate $8. Exclude outdoor OVAL and walking track sessions. |
+
+## Phase 6 research candidates
+
+### Golden Valley and Wayzata
+
+- [ ] **Breck School Anderson Ice Arena, Golden Valley** — Check for public drop-in sessions and youth access.
+- [ ] **Wayzata** — Verify whether the city has an indoor public rink separate from Plymouth Ice Center.
+
+### Minneapolis
 
 - [ ] **Northeast Ice Arena** — [Minneapolis Parks](https://www.minneapolisparks.org/activities-events/winter_activities/ice_rinks/) lists group rentals. Check for individual drop-in sessions.
 - [ ] **Augsburg Ice Arena** — [University open ice](https://athletics.augsburg.edu/facilities/ed-saugestad-rink-augsburg-ice-arena-/4) is advertised for campus users. Check for separate public sessions.
+
+### St. Paul
+
+No all-ages sessions appeared in the county feed for these leads. Verify facility status and other sources before adding them.
+
+- [ ] Pleasant Arena
+- [ ] Gustafson-Phalen Arena
+- [ ] Oscar Johnson Arena
+
+## Minneapolis
+
 - [x] **3M Arena at Mariucci** — [University schedule](https://gophersports.com/sports/2018/5/21/facilities-mariucci-skating-html), reviewed December 14, 2026. Public open skate $3.50, children 12 and under $2.50, students $2, staff and faculty $3. Rentals $3. The public Google calendar lists local hours in each date-only entry’s title.
 - [x] **Ridder Arena** — No public open skate, confirmed by the project owner December 14, 2026.
 
@@ -32,14 +63,6 @@ Reviewed December 13, 2026. The county and TRIA use separate cache and log keys.
   - St. Paul — Charles M. Schulz-Highland Arena, Harding Arena and Ken Yackel-West Side Arena.
   - Maplewood — Aldrich Arena.
   - Vadnais Heights — TCO Sports Garden.
-
-### Still to investigate
-
-No all-ages sessions appeared in the county feed for these leads. Verify facility status and other sources before adding them.
-
-- [ ] Pleasant Arena
-- [ ] Gustafson-Phalen Arena
-- [ ] Oscar Johnson Arena
 
 ## Northfield, St. Louis Park and Victoria
 
