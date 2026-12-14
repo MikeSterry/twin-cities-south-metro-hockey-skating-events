@@ -20,8 +20,8 @@ Reviewed December 13, 2026. Prices are per skater. See the venue links for curre
 
 - [ ] **Northeast Ice Arena** — [Minneapolis Parks](https://www.minneapolisparks.org/activities-events/winter_activities/ice_rinks/) lists group rentals. Check for individual drop-in sessions.
 - [ ] **Augsburg Ice Arena** — [University open ice](https://athletics.augsburg.edu/facilities/ed-saugestad-rink-augsburg-ice-arena-/4) is advertised for campus users. Check for separate public sessions.
-- [ ] **3M Arena at Mariucci** — Check for recurring public sessions beyond special events.
-- [ ] **Ridder Arena** — Verify public access and look for a recurring schedule.
+- [x] **3M Arena at Mariucci** — [University schedule](https://gophersports.com/sports/2018/5/21/facilities-mariucci-skating-html), reviewed December 14, 2026. Public open skate $3.50, children 12 and under $2.50, students $2, staff and faculty $3. Rentals $3. The public Google calendar lists local hours in each date-only entry’s title.
+- [x] **Ridder Arena** — No public open skate, confirmed by the project owner December 14, 2026.
 
 ## St. Paul and Ramsey County
 
@@ -49,13 +49,13 @@ Reviewed December 13, 2026.
 - [x] [St. Louis Park Rec Center](https://www.stlouisparkmn.gov/Government/Departments-Divisions/Parks-Recreation/Public-Ice-Skating-Hockey) — Indoor HTML schedule only. Adults $5, youth and seniors $4. Honor closures and the published season end.
 - [x] [Victoria Recreation Center](https://www.victoriamn.gov/community/recreation_center/indoor_ice_arena.php) — [FinnlyConnect 54](https://vrc.finnlyconnect.com/schedule/54). Open skate and developmental hockey $10, residents $8. Membership includes open skate only.
 
-## Other south metro leads
+## Eden Prairie
 
-- [ ] Eden Prairie Community Center — Deferred December 13, 2026. The [official page](https://www.edenprairiemn.gov/amenities/community-center/ice-arenas) returned HTTP 403 from the API runtime. Find a public schedule feed for open skate. Developmental hockey requires reservations.
-- [ ] New Prague Ice Arena — Deferred December 13, 2026. The [arena](https://www.newpraguearena.com/about/community-and-public-programs/166193) describes public skating, but [schedule 889](https://newprague.finnlyconnect.com/schedule/889) showed no confirmed open skate or stick and puck. Verify labels and admission when published. Do not include lessons, leagues or private rentals.
+- [x] [Eden Prairie Community Center](https://www.edenprairiemn.gov/amenities/community-center/ice-arenas) — Reviewed December 14, 2026. Separate public Google calendars for all-ages and kids (3–11) open skating. Use individual UTC sessions. Historical recurring series are not expanded. Exclude adult and developmental figure skating. Admission $8, members and RAAP participants free, family $25 for up to five at one address. Rentals $5.
 
 ## Intentionally skipped
 
 | Arena | Reason | Reviewed |
 | --- | --- | --- |
 | Wings Arena (formerly Hayes Arena), Apple Valley | Confirmed it does not offer public skating. Apple Valley Sports Arena across the street is already implemented. | 2026-12-13 |
+| New Prague Ice Arena | Outside the project’s travel radius. | 2026-12-14 |
