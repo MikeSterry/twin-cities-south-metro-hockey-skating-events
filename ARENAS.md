@@ -18,7 +18,7 @@ Reviewed December 13, 2026. Prices are per skater. See the venue links for curre
 
 ## Phase 5 expansion candidates
 
-Updated December 14, 2026. These six venues are planned for research and integration. No Phase 6 is planned.
+Updated December 14, 2026. These six venues are planned for research and integration.
 
 | City | Arena | Schedule and follow-up |
 | --- | --- | --- |
@@ -29,10 +29,28 @@ Updated December 14, 2026. These six venues are planned for research and integra
 | New Hope | [New Hope Ice Arena](https://www.newhopemn.gov/cms/One.aspx?pageId=11153397&portalId=9826709) | Use the seasonal open skating schedule and check date exceptions. |
 | Roseville | [Roseville Ice Arena](https://www.skatetheoval.com/public-open-skating) | Use indoor public skating dates from the monthly schedule. Exclude outdoor OVAL and walking track sessions. |
 
-## Minneapolis
+## Phase 6 research candidates
+
+### Golden Valley and Wayzata
+
+- [ ] **Breck School Anderson Ice Arena, Golden Valley** — Check for public drop-in sessions and youth access.
+- [ ] **Wayzata** — Verify whether the city has an indoor public rink separate from Plymouth Ice Center.
+
+### Minneapolis
 
 - [ ] **Northeast Ice Arena** — [Minneapolis Parks](https://www.minneapolisparks.org/activities-events/winter_activities/ice_rinks/) lists group rentals. Check for individual drop-in sessions.
 - [ ] **Augsburg Ice Arena** — [University open ice](https://athletics.augsburg.edu/facilities/ed-saugestad-rink-augsburg-ice-arena-/4) is advertised for campus users. Check for separate public sessions.
+
+### St. Paul
+
+No all-ages sessions appeared in the county feed for these leads. Verify facility status and other sources before adding them.
+
+- [ ] Pleasant Arena
+- [ ] Gustafson-Phalen Arena
+- [ ] Oscar Johnson Arena
+
+## Minneapolis
+
 - [x] **3M Arena at Mariucci** — [University schedule](https://gophersports.com/sports/2018/5/21/facilities-mariucci-skating-html), reviewed December 14, 2026. Public open skate $3.50, children 12 and under $2.50, students $2, staff and faculty $3. Rentals $3. The public Google calendar lists local hours in each date-only entry’s title.
 - [x] **Ridder Arena** — No public open skate, confirmed by the project owner December 14, 2026.
 
@@ -45,14 +63,6 @@ Reviewed December 13, 2026. The county and TRIA use separate cache and log keys.
   - St. Paul — Charles M. Schulz-Highland Arena, Harding Arena and Ken Yackel-West Side Arena.
   - Maplewood — Aldrich Arena.
   - Vadnais Heights — TCO Sports Garden.
-
-### Still to investigate
-
-No all-ages sessions appeared in the county feed for these leads. Verify facility status and other sources before adding them.
-
-- [ ] Pleasant Arena
-- [ ] Gustafson-Phalen Arena
-- [ ] Oscar Johnson Arena
 
 ## Northfield, St. Louis Park and Victoria
 
