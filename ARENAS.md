@@ -16,6 +16,19 @@ Reviewed December 13, 2026. Prices are per skater. See the venue links for curre
 | Cottage Grove Ice Arena | [Monthly PDFs](https://www.cottagegrovemn.gov/371/Public-Skate-Sessions) | Open and cosmic skate, stick and puck $7. Preserve age groups. Bring pucks and helmets for hockey. |
 | West St. Paul Ice Arena | [Weekly HTML and closures](https://wspmn.gov/752/Ice-Arena) | Public skating $5. No rentals. Exclude open hockey. Separate city from St. Paul. |
 
+## Phase 5 expansion candidates
+
+Updated December 14, 2026. These six venues are planned for research and integration. No Phase 6 is planned.
+
+| City | Arena | Schedule and follow-up |
+| --- | --- | --- |
+| Maple Grove | [Maple Grove Community Center](https://www.maplegrovemn.gov/274/Ice-arena) | Google Calendar. Check open skate and youth stick and puck, including non-school day pricing. |
+| Brooklyn Park | [Community Activity Center](https://www.brooklynpark.org/our-facilities/ice-arenas/open-skate/) | [FinnlyConnect 591](https://bpcac.finnlyconnect.com/schedule/591). Match Open Skate by account name and exclude closures. |
+| Plymouth | [Plymouth Ice Center](https://www.plymouthmn.gov/departments/parks-recreation-/ice-center) | Year-round public skating. Verify access to the city schedule. |
+| Minnetonka | [Minnetonka Ice Arena](https://www.minnetonkamn.gov/our-city/recreation-facilities/minnetonka-ice-arena) | Locate the current monthly public skating PDF and verify admission. |
+| New Hope | [New Hope Ice Arena](https://www.newhopemn.gov/cms/One.aspx?pageId=11153397&portalId=9826709) | Use the seasonal open skating schedule and check date exceptions. |
+| Roseville | [Roseville Ice Arena](https://www.skatetheoval.com/public-open-skating) | Use indoor public skating dates from the monthly schedule. Exclude outdoor OVAL and walking track sessions. |
+
 ## Minneapolis
 
 - [ ] **Northeast Ice Arena** — [Minneapolis Parks](https://www.minneapolisparks.org/activities-events/winter_activities/ice_rinks/) lists group rentals. Check for individual drop-in sessions.
