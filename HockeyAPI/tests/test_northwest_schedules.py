@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime
 
 from enums.Event_Type import EventType
-from location_handlers.NorthwestSchedules import BrooklynPark, CENTRAL, MapleGrove, MapleGroveYouth
+from location_handlers.NorthwestSchedules import BrooklynPark, CENTRAL, MapleGrove, MapleGroveYouth, Minnetonka
 
 
 def calendar(*entries):
@@ -47,3 +47,15 @@ class NorthwestSchedulesTests(unittest.TestCase):
         self.assertEqual(event.arena.notes, "Ice Arena 2")
         self.assertEqual(event.cost.cost, 4)
         self.assertEqual(event.event_type, EventType.OPEN_SKATE)
+
+    def test_minnetonka_public_sessions_and_rink_notes(self):
+        times = "DTSTART:20261216T173000Z\nDTEND:20261216T190000Z"
+        feed = calendar("SUMMARY:Public Skating\nDESCRIPTION:Arena A.\nSTATUS:CONFIRMED\n" + times,
+                        "SUMMARY:Adult Open Hockey\nSTATUS:CONFIRMED\n" + times,
+                        "SUMMARY:Public Skating\nSTATUS:CANCELLED\n" + times)
+        event, = Minnetonka().parse(feed, datetime(2026, 12, 14, tzinfo=CENTRAL))
+        self.assertEqual(event.start_time, datetime(2026, 12, 16, 11, 30))
+        self.assertEqual(event.end_time, datetime(2026, 12, 16, 13))
+        self.assertEqual(event.arena.address.city, "Minnetonka")
+        self.assertIn("Arena A", event.notes)
+        self.assertEqual(event.cost.cost, 5)
