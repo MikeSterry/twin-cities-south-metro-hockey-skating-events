@@ -11,6 +11,7 @@ from location_handlers.Eagan import Eagan
 from location_handlers.Edina import Edina
 from location_handlers.Farmington import Farmington
 from location_handlers.GoogleSchedules import EdenPrairie, EdenPrairieKids, Mariucci
+from location_handlers.NorthwestSchedules import BrooklynPark, MapleGrove, MapleGroveYouth
 from location_handlers.InverGroveHeights import InverGroveHeights
 from location_handlers.Lakeville import Lakeville
 from location_handlers.MetroSchedules import Northfield, StLouisPark, Victoria
@@ -41,7 +42,8 @@ class EventHandler:
         self.public_schedules = (PriorLake(), Minneapolis(), Woodbury(), Hastings(),
                                  Chaska(), WestStPaul(), CottageGrove(), TRIA(), RamseyCounty(),
                                  Northfield(), StLouisPark(), Victoria(),
-                                 EdenPrairie(), EdenPrairieKids(), Mariucci())
+                                 EdenPrairie(), EdenPrairieKids(), Mariucci(),
+                                 BrooklynPark(), MapleGrove(), MapleGroveYouth())
         self.richfield_handler = Richfield()
         self.rosemount_handler = Rosemount()
         self.shakopee_handler = Skakopee()

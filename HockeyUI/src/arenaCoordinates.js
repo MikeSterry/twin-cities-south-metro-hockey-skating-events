@@ -13,6 +13,8 @@ export const hasseRinks = {
 };
 
 export const arenaCoordinates = {
+  "Brooklyn Park Community Activity Center": [45.11082, -93.3522],
+  "Maple Grove Community Center": [45.10319, -93.44315],
   "Ryt-Way Arena": [44.4364, -93.1898],
   "St. Louis Park Rec Center": [44.9374, -93.3403],
   "Victoria Recreation Center": [44.8633, -93.6466],

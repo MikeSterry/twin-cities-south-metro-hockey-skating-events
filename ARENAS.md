@@ -18,16 +18,16 @@ Reviewed December 13, 2026. Prices are per skater. See the venue links for curre
 
 ## Phase 5 expansion candidates
 
-Updated December 14, 2026. These six venues are planned for research and integration.
+Updated December 14, 2026. Two venues implemented. Four still need accessible official schedules. HTTP responses below are from the API runtime on the review date.
 
 | City | Arena | Schedule and follow-up |
 | --- | --- | --- |
-| Maple Grove | [Maple Grove Community Center](https://www.maplegrovemn.gov/274/Ice-arena) | Google Calendar. Check open skate and youth stick and puck, including non-school day pricing. |
-| Brooklyn Park | [Community Activity Center](https://www.brooklynpark.org/our-facilities/ice-arenas/open-skate/) | [FinnlyConnect 591](https://bpcac.finnlyconnect.com/schedule/591). Match Open Skate by account name and exclude closures. |
-| Plymouth | [Plymouth Ice Center](https://www.plymouthmn.gov/departments/parks-recreation-/ice-center) | Year-round public skating. Verify access to the city schedule. |
-| Minnetonka | [Minnetonka Ice Arena](https://www.minnetonkamn.gov/our-city/recreation-facilities/minnetonka-ice-arena) | Locate the current monthly public skating PDF and verify admission. |
-| New Hope | [New Hope Ice Arena](https://www.newhopemn.gov/cms/One.aspx?pageId=11153397&portalId=9826709) | Use the seasonal open skating schedule and check date exceptions. |
-| Roseville | [Roseville Ice Arena](https://www.skatetheoval.com/public-open-skating) | Use indoor public skating dates from the monthly schedule. Exclude outdoor OVAL and walking track sessions. |
+| Maple Grove | [Maple Grove Community Center](https://www.maplegrovemn.gov/274/Ice-arena) | Implemented with separate public Google calendars. Open skate $4.50, Friday–Sunday and non-school days $6.50. Weekday school exceptions appear in notes. Youth stick and puck $8.50, ages 17 and under with full equipment. |
+| Brooklyn Park | [Community Activity Center](https://www.brooklynpark.org/our-facilities/ice-arenas/open-skate/) | [FinnlyConnect 591](https://bpcac.finnlyconnect.com/schedule/591). Implemented. Open skate $4, ages 18 and under or 55+ $3. Ages 4 and under free with paying adult. Family $11. Exclude closures and adult hockey. |
+| Plymouth | [Plymouth Ice Center](https://www.plymouthmn.gov/departments/parks-recreation-/ice-center) | Year-round public skating. City schedule returned HTTP 403. Find the direct public calendar URL. |
+| Minnetonka | [Minnetonka Ice Arena](https://www.minnetonkamn.gov/our-city/recreation-facilities/minnetonka-ice-arena) | City page returned HTTP 403. Verify a current monthly public skating PDF and admission. |
+| New Hope | [New Hope Ice Arena](https://www.newhopemn.gov/cms/One.aspx?pageId=11153397&portalId=9826709) | The [2026–27 schedule](https://www.newhopemn.gov/UserFiles/Servers/Server_9826625/File/Play/Parks%20%26%20Recreation/Ice%20Arena/Open%20Skating%20fall%202026_3.pdf) returned HTTP 403. Open skating $6. Verify individual dates before adding. |
+| Roseville | [Roseville Ice Arena](https://www.skatetheoval.com/public-open-skating) | The [schedule index](https://www.cityofroseville.com/536/Public-Skating-Schedules) and December indoor PDF returned HTTP 404. Public skate $8. Exclude outdoor OVAL and walking track sessions. |
 
 ## Phase 6 research candidates
 
