@@ -1,4 +1,4 @@
-"""Maple Grove public Google calendars and Brooklyn Park's FinnlyConnect schedule."""
+"""Maple Grove and Minnetonka public Google calendars and Brooklyn Park's FinnlyConnect schedule."""
 from datetime import datetime, timedelta
 
 import recurring_ical_events
@@ -29,16 +29,9 @@ class BrooklynPark(FinnlyPublicSchedule):
                 if not row.get("Closed") and (row.get("AccountName") or "").strip() in self.sessions)
 
 
-class MapleGrove(PublicSchedule):
-    name = "Maple Grove Community Center"
-    address = Address("12951 Weaver Lake Road", "Maple Grove", "MN", "55369")
-    url = calendar_url("9b8a801985b58adc2d74b2b6fa721ee8459a0967e842fd0dd31f2b32860f3f78")
-    labels = {"Open Skate"}
-    kind = EventType.OPEN_SKATE
-    notes = "Friday–Sunday and non-school days $6.50. Rentals $4.50."
-
-    def price(self, start):
-        return 6.50 if start.weekday() >= 4 else 4.50
+class RecurringSkateSchedule(PublicSchedule):
+    def session_notes(self, item):
+        return self.notes
 
     def parse(self, text, now=None):
         # Expand local recurrences with exceptions. Include tomorrow's new
@@ -54,9 +47,22 @@ class MapleGrove(PublicSchedule):
                 continue
             start, end = (t.astimezone(CENTRAL).replace(tzinfo=None) for t in (start, end))
             if end > start:
+                notes = self.session_notes(item)
                 events.append(Event(self.kind, Arena(self.name, self.address), start, end,
-                                    Cost(self.price(start)), self.notes))
+                                    Cost(self.price(start)), notes))
         return events
+
+
+class MapleGrove(RecurringSkateSchedule):
+    name = "Maple Grove Community Center"
+    address = Address("12951 Weaver Lake Road", "Maple Grove", "MN", "55369")
+    url = calendar_url("9b8a801985b58adc2d74b2b6fa721ee8459a0967e842fd0dd31f2b32860f3f78")
+    labels = {"Open Skate"}
+    kind = EventType.OPEN_SKATE
+    notes = "Friday–Sunday and non-school days $6.50. Rentals $4.50."
+
+    def price(self, start):
+        return 6.50 if start.weekday() >= 4 else 4.50
 
 
 class MapleGroveYouth(MapleGrove):
@@ -68,3 +74,22 @@ class MapleGroveYouth(MapleGrove):
 
     def price(self, start):
         return 8.50
+
+
+class Minnetonka(RecurringSkateSchedule):
+    name = "Minnetonka Ice Arena"
+    address = Address("3401 Williston Road", "Minnetonka", "MN", "55345")
+    url = calendar_url("cf8d581033f3db107744d522f395bcaa5d6233567ef0d89ceaeef25c9c3c5ba7")
+    labels = {"Public Skating", "Public Skating *LAST DAYTIME PUBLIC SKATING OF THE SEASON*"}
+    kind = EventType.OPEN_SKATE
+    notes = "Ages 60+ $3. Rentals $3. No sticks or pucks."
+
+    def price(self, start):
+        return 5
+
+    def session_notes(self, item):
+        description = str(item.get("DESCRIPTION", ""))
+        for rink in ("Arena A", "Arena B"):
+            if rink in description:
+                return f"{rink}. {self.notes}"
+        return self.notes

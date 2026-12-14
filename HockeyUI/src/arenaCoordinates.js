@@ -13,6 +13,7 @@ export const hasseRinks = {
 };
 
 export const arenaCoordinates = {
+  "Minnetonka Ice Arena": [44.94254, -93.46541],
   "Brooklyn Park Community Activity Center": [45.11082, -93.3522],
   "Maple Grove Community Center": [45.10319, -93.44315],
   "Ryt-Way Arena": [44.4364, -93.1898],
