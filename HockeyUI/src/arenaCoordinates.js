@@ -13,6 +13,7 @@ export const hasseRinks = {
 };
 
 export const arenaCoordinates = {
+  "Plymouth Ice Center": [45.023301, -93.476002],
   "New Hope Ice Arena": [45.04458, -93.37139],
   "Roseville Ice Arena": [45.02152, -93.15054],
   "Minnetonka Ice Arena": [44.94254, -93.46541],
