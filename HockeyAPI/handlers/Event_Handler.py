@@ -16,6 +16,7 @@ from location_handlers.NorthwestSchedules import BrooklynPark, MapleGrove, Maple
 from location_handlers.InverGroveHeights import InverGroveHeights
 from location_handlers.Lakeville import Lakeville
 from location_handlers.MetroSchedules import Northfield, StLouisPark, Victoria
+from location_handlers.Plymouth import Plymouth
 from location_handlers.PriorLake import PriorLake
 from location_handlers.PublicSchedules import Chaska, Hastings, Minneapolis, TRIA, Woodbury
 from location_handlers.RamseyCounty import RamseyCounty
@@ -45,7 +46,7 @@ class EventHandler:
                                  Northfield(), StLouisPark(), Victoria(),
                                  EdenPrairie(), EdenPrairieKids(), Mariucci(),
                                  BrooklynPark(), MapleGrove(), MapleGroveYouth(), Minnetonka(),
-                                 NewHope(), Roseville())
+                                 NewHope(), Roseville(), Plymouth())
         self.richfield_handler = Richfield()
         self.rosemount_handler = Rosemount()
         self.shakopee_handler = Skakopee()
