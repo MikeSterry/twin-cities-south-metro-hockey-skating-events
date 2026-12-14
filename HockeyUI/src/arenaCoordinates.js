@@ -13,6 +13,8 @@ export const hasseRinks = {
 };
 
 export const arenaCoordinates = {
+  "New Hope Ice Arena": [45.04458, -93.37139],
+  "Roseville Ice Arena": [45.02152, -93.15054],
   "Minnetonka Ice Arena": [44.94254, -93.46541],
   "Brooklyn Park Community Activity Center": [45.11082, -93.3522],
   "Maple Grove Community Center": [45.10319, -93.44315],

@@ -3,6 +3,7 @@ from utils.ScheduleCache import ScheduleCache
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from models.Event import Event
+from location_handlers.CityIcePDF import NewHope, Roseville
 from location_handlers.AppleValley import AppleValley
 from location_handlers.Bloomington import Bloomington
 from location_handlers.Burnsville import Burnsville
@@ -43,7 +44,8 @@ class EventHandler:
                                  Chaska(), WestStPaul(), CottageGrove(), TRIA(), RamseyCounty(),
                                  Northfield(), StLouisPark(), Victoria(),
                                  EdenPrairie(), EdenPrairieKids(), Mariucci(),
-                                 BrooklynPark(), MapleGrove(), MapleGroveYouth(), Minnetonka())
+                                 BrooklynPark(), MapleGrove(), MapleGroveYouth(), Minnetonka(),
+                                 NewHope(), Roseville())
         self.richfield_handler = Richfield()
         self.rosemount_handler = Rosemount()
         self.shakopee_handler = Skakopee()

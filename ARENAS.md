@@ -18,7 +18,7 @@ Reviewed December 13, 2026. Prices are per skater. See the venue links for curre
 
 ## Phase 5 expansion candidates
 
-Updated December 14, 2026. Three venues implemented. Three still need accessible official schedules. HTTP responses below are from the API runtime on the review date.
+Updated December 14, 2026. Five venues implemented. Plymouth still needs an accessible official schedule. HTTP responses below are from the API runtime on the review date.
 
 | City | Arena | Schedule and follow-up |
 | --- | --- | --- |
@@ -26,8 +26,8 @@ Updated December 14, 2026. Three venues implemented. Three still need accessible
 | Brooklyn Park | [Community Activity Center](https://www.brooklynpark.org/our-facilities/ice-arenas/open-skate/) | [FinnlyConnect 591](https://bpcac.finnlyconnect.com/schedule/591). Implemented. Open skate $4, ages 18 and under or 55+ $3. Ages 4 and under free with paying adult. Family $11. Exclude closures and adult hockey. |
 | Plymouth | [Plymouth Ice Center](https://www.plymouthmn.gov/departments/parks-recreation-/ice-center) | The [monthly HTML calendar](https://www.plymouthmn.gov/departments/parks-recreation/ice-center/open-skate-open-hockey) lists starts only. December capture showed 18 open skates. Ages 4+ $5, younger free. Calendar and detail requests returned HTTP 403. Verify end times before importing. |
 | Minnetonka | [Minnetonka Ice Arena](https://www.minnetonkamn.gov/our-city/recreation-facilities/minnetonka-ice-arena) | Implemented via the [public skating calendar](https://calendar.google.com/calendar/ical/cf8d581033f3db107744d522f395bcaa5d6233567ef0d89ceaeef25c9c3c5ba7%40group.calendar.google.com/public/basic.ics). Admission $5, ages 60+ $3, rentals $3. Exclude adult hockey, figure skating and aerobics. |
-| New Hope | [New Hope Ice Arena](https://www.newhopemn.gov/cms/One.aspx?pageId=11153397&portalId=9826709) | The [2026–27 schedule](https://www.newhopemn.gov/UserFiles/Servers/Server_9826625/File/Play/Parks%20%26%20Recreation/Ice%20Arena/Open%20Skating%20fall%202026_3.pdf) returned HTTP 403. Open skating $6. Verify individual dates before adding. |
-| Roseville | [Roseville Ice Arena](https://www.skatetheoval.com/public-open-skating) | The [schedule index](https://www.cityofroseville.com/536/Public-Skating-Schedules) and December indoor PDF returned HTTP 404. Public skate $8. Exclude outdoor OVAL and walking track sessions. |
+| New Hope | [New Hope Ice Arena](https://www.newhopemn.gov/city_hall/parks_and_recreation/ice_arena/) | Implemented. Follow the seasonal Open Skating Schedule PDF. Read the listed rink, hours and fee ($6), rentals $4. Skip movie listings and weekday mismatches. |
+| Roseville | [Roseville Ice Arena](https://www.skatetheoval.com/public-open-skating) | Implemented. Follow indoor arena PDFs on the [schedule index](https://www.cityofroseville.com/536/Public-Skating-Schedules). All-ages public skate $8, rentals $5. Exclude OVAL, walking track, senior-only sessions and adult hockey. Wednesday Stick & Puck eligibility and fee remain unverified. |
 
 ## Phase 6 research candidates
 
